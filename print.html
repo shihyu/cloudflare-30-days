@@ -1,0 +1,1076 @@
+<!DOCTYPE HTML>
+<html lang="zh-TW" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>30 天入門 Cloudflare</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">30 天入門 Cloudflare</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="30-天入門-cloudflare"><a class="header" href="#30-天入門-cloudflare">30 天入門 Cloudflare</a></h1>
+<p>這本書整理自 Medium 系列頁，使用 Markdown 與 mdBook 重排章節。</p>
+<h2 id="章節列表"><a class="header" href="#章節列表">章節列表</a></h2>
+<ul>
+<li><a href="day-01.html">Day 01 CDN 簡介</a></li>
+<li><a href="day-02.html">Day 02 費用說明</a></li>
+<li><a href="day-03.html">Day 03 網域設定</a></li>
+<li><a href="day-04.html">Day 04 DNS 代管</a></li>
+<li><a href="day-05.html">Day 05 SSL/TLS</a></li>
+<li><a href="day-06.html">Day 06 SSL/TLS 續</a></li>
+<li><a href="day-07.html">Day 07 Cache</a></li>
+<li><a href="day-08.html">Day 08 Rules</a></li>
+<li><a href="day-09.html">Day 09 網路與自訂網頁</a></li>
+<li><a href="day-10.html">Day 10 WAF</a></li>
+<li><a href="day-11.html">Day 11 DDoS 防護</a></li>
+<li><a href="day-12.html">Day 12 Spectrum</a></li>
+<li><a href="day-13.html">Day 13 Waiting Room</a></li>
+<li><a href="day-14.html">Day 14 負載平衡</a></li>
+<li><a href="day-15.html">Day 15 Apps</a></li>
+<li><a href="day-16.html">Day 16 Zaraz</a></li>
+<li><a href="day-17.html">Day 17 Log</a></li>
+<li><a href="day-18.html">Day 18 電子郵件</a></li>
+<li><a href="day-19.html">Day 19 Area 1</a></li>
+<li><a href="day-20.html">Day 20 Web3</a></li>
+<li><a href="day-21.html">Day 21 Pages</a></li>
+<li><a href="day-22.html">Day 22 Web Analytics</a></li>
+<li><a href="day-23.html">Day 23 Workers</a></li>
+<li><a href="day-24.html">Day 24 R2, Stream, Images</a></li>
+<li><a href="day-25.html">Day 25 Zero Trust</a></li>
+<li><a href="day-26.html">Day 26 Access</a></li>
+<li><a href="day-27.html">Day 27 Tunnel</a></li>
+<li><a href="day-28.html">Day 28 Gateway</a></li>
+<li><a href="day-29.html">Day 29 Zero Trust Log</a></li>
+<li><a href="day-30.html">Day 30 安全防護</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="前言"><a class="header" href="#前言">前言</a></h1>
+<ul>
+<li>原始系列頁：<a href="https://medium.com/chouhsiang/subpage/cloudflare-30-days">https://medium.com/chouhsiang/subpage/cloudflare-30-days</a></li>
+<li>抓取方式：先嘗試 agent-browser 探測頁面，再以可穩定取得的 Markdown 來源完成整理。</li>
+<li>內容邊界：僅收錄當前可見且可穩定抓取的內容。</li>
+<li>章節數量：30</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day1-cdn-簡介-30-天入門-cloudflare"><a class="header" href="#day1-cdn-簡介-30-天入門-cloudflare">[Day1] CDN 簡介— 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-01/image-01.png" alt="Day 01 圖 1" /></p>
+<p>最近玩 Cloudflare 玩得很入迷，但感覺滿少中文介紹 Cloudflare 使用的文章，這次就花個 30 篇來介紹 Cloudflare 的功能。Cloudflare 大部分的功能都有免費方案可以使用，跟著系列文章讓你 30 天輕鬆入門 Cloudflare。</p>
+<h3 id="什麼是-cdn"><a class="header" href="#什麼是-cdn">什麼是 CDN？</a></h3>
+<p>當我們在瀏覽網站時，總是希望能夠快速載入網頁和圖片，而不是等待漫長的加載時間。但有時，網站的速度受到地理位置、伺服器負載和寬頻等因素的影響，這時候就需要一個 CDN。</p>
+<p>CDN (Content Delivery Network，內容傳遞網路) 是由一組分散在全球不同地區的伺服器組成的網路。它的基本原理是將網站的內容（例如 HTML、圖片、影片等）傳遞到 CDN 的各個伺服器上，並且當使用者造訪網站時，CDN 會根據使用者的地理位置，將最近的伺服器內容傳輸到使用者的瀏覽器中。這樣可以大大加快網站的載入速度，並且減少伺服器負載，提高網站的穩定性和可用性。</p>
+<p>在市面上，有許多 CDN 服務商，例如 Cloudflare、Akamai、Amazon CloudFront、Microsoft Azure CDN、Google Cloud CDN 等。它們提供的CDN 產品都有基本的內容傳遞功能，並且還提供其他安全和性能的增強功能，例如 DDoS 攻擊防護、SSL/TLS 加密、網站性能最佳化、DNS 解析最佳化等等。每個 CDN 服務商的產品特點和定價也都不盡相同，因此需要根據實際需求選擇適合自己的 CDN 產品。</p>
+<p>總體來說，CDN 是一個非常重要的網站最佳化工具，可以加快網站載入速度，提高網站的穩定性和可用性。有了 CDN，不論是國內、外使用者，都能夠快速地造訪網站，這對於網站的流量和 SEO 優化來說都非常有益。</p>
+<p>更多關於 CDN 的說明可以參考 <a href="https://www.cloudflare.com/zh-tw/learning/cdn/what-is-a-cdn/">Cloudflare 官網</a>。</p>
+<p><img src="./images/day-01/image-02.png" alt="Day 01 圖 2" /></p>
+<p>CDN 說明圖，擷取自 <a href="https://www.cloudflare.com/zh-tw/learning/cdn/what-is-a-cdn/">https://www.cloudflare.com/zh-tw/learning/cdn/what-is-a-cdn/</a></p>
+<h3 id="cloudflare-功能"><a class="header" href="#cloudflare-功能">Cloudflare 功能</a></h3>
+<p>Cloudflare 除了基本的 CDN 功能外，也提供了一系列安全和性能增強功能，讓使用者可以在同一個平台上輕鬆地管理網站的安全和性能。下面我們來看看 Cloudflare 常見的功能：</p>
+<ol>
+<li>DDoS 攻擊防護：Cloudflare 具有強大的防禦 DDoS 攻擊能力，可以有效地保護網站免受 DDoS 攻擊。</li>
+<li>Web 應用程式防火牆：Cloudflare 的 WAF 功能可以防止 SQL 隱碼攻擊、跨站腳本攻擊等網路攻擊，提高網站的安全性。</li>
+<li>SSL/TLS 加密：Cloudflare 提供免費的 SSL/TLS 證書，可以為網站啟用HTTPS 協議，保護使用者的隱私和數據安全。</li>
+<li>網站性能最佳化：Cloudflare 具有快速緩存、圖片壓縮、頁面最佳化等功能，可以提高網站的性能和響應速度。</li>
+<li>DNS：Cloudflare 的全球 DNS 服務可以最佳化網站的解析速度及可用性，減少網站的故障時間。</li>
+<li>Workers：Cloudflare Workers 是一種全球分佈式的計算服務，可以在 Cloudflare 全球網路的邊緣節點上運行 JavaScript。它可以用於一些網站邏輯或業務邏輯的處理，可以獲得更高的靈活性和性能。</li>
+<li>Spectrum：Spectrum 是一個能將 Cloudflare 的防禦能力擴展到非 HTTP 流量的服務，可以保護 TCP 和 UDP 流量免受 DDoS 攻擊和其他威脅。</li>
+<li>Cloudflare Zero Trust：Cloudflare Zero Trust 是一種基於最小權限原則的零信任架構，可以在不影響使用者體驗的情況下，為應用程序提供嚴格的身份驗證和訪問控制。其核心思想是，不相信任何設備、網路或應用程序，只信任已驗證的使用者。</li>
+<li>Cloudflare Stream：Cloudflare Stream 是一個影片串流服務，可以將影片檔案存儲在全球的 Cloudflare 網路節點上，提高影片的加載速度和播放體驗。</li>
+<li>Cloudflare Tunnel： Tunnel 是一個安全的雲端連接通道，可以安全地將應用程序部署在任何地方，並將其連接到 Cloudflare 的全球網路。</li>
+<li>Cloudflare Pages：新興的靜態網站託管平台，可以讓開發人員更輕鬆地部署和管理靜態網站。</li>
+<li>Cloudflare Apps、Zaraz ：應用程式商店，其中包含許多與 Cloudflare 配合使用的第三方應用程式。</li>
+<li>Cloudflare Web3：區塊鏈技術去中心化的網路應用。</li>
+</ol>
+<p>總體來說，Cloudflare 是一個功能強大的 CDN 服務商，提供了全面的安全和性能增強功能，讓使用者可以輕鬆地保護和最佳化網站。</p>
+<h3 id="結語"><a class="header" href="#結語">結語</a></h3>
+<p>接下來會說明我當 IT 使用 Cloudflare 管理的用法與心得，Cloudflare 真的是非常強大的 CDN 服務，你想得到、想不到的它都有。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-2-%E5%83%B9%E9%8C%A2-f2113ff394f">[ Day2 ] 費用說明 — 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day2-費用說明--30-天入門-cloudflare"><a class="header" href="#day2-費用說明--30-天入門-cloudflare">[Day2] 費用說明 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-02/image-01.png" alt="Day 02 圖 1" /></p>
+<p><a href="https://chouhsiang.medium.com/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-1-cdn-16cf4ad4c2c7">上一篇</a>我們介紹到 CDN 是什麼。這次來談錢，雖說談錢傷感情，但還是要說明一下 Cloudflare 究竟要花多少錢。至少免費方案就很好用了，可以體驗大部分功能，體驗完覺得好用才能拐你入坑。</p>
+<h3 id="方案"><a class="header" href="#方案">方案</a></h3>
+<p>首先，Cloudflare 提供了免費和付費兩種方案。</p>
+<p>「免費方案」包含基本的 CDN 和網路安全功能，包括防止 DDoS 攻擊、DNS解析、SSL/TLS 加密、Web 應用程式防火牆等，但有一些進階功能需要付費訂閱。</p>
+<p>「付費方案」包含四個等級：Free、Pro、Business、Enterprise。不同等級的方案提供了不同的功能和服務，隨著等級的提高，所提供的功能和服務也越來越強大和全面。以下是各個方案的詳細介紹：</p>
+<ol>
+<li>免費方案：基本的 CDN 和網路安全功能。免費版提供 Zero Trust 50 人額度。</li>
+<li>Pro 方案：20 美元/月，除了免費方案的功能外，還包括高級的 Web 應用程式防火牆、高級的威脅防護等。</li>
+<li>Business 方案：200 美元/月，除了 Pro 方案的功能外，還包括：SLA 100%、自定義 SSL 證書等。</li>
+<li>Enterprise 方案：除了 Business 方案的功能外，還包括進階的專業服務、專屬的解決方案顧問、更高級的安全特性、具備規模擴展性的全球負載平衡、私有部署等。</li>
+</ol>
+<p><img src="./images/day-02/image-02.png" alt="Day 02 圖 2" /></p>
+<p>其他更多比較說明可以到 <a href="https://www.cloudflare.com/zh-tw/plans/">Cloudflare 官網</a>查詢，通常企業方案都是直接跟Cloudflare 業務談，會依據功能、流量來計算價格，就我了解企業方案都不太便宜就是。而且如果後端伺服器是使用公有雲，還要考慮公有雲進出口的網路費。</p>
+<p><img src="./images/day-02/image-03.png" alt="Day 02 圖 3" /></p>
+<h3 id="cloudflare-status"><a class="header" href="#cloudflare-status">Cloudflare Status</a></h3>
+<p>Cloudflare 雖然有台灣節點，但僅提供 Enterprise 客戶使用，希望以後免費使用者也能用。我們可以到 <a href="https://www.cloudflarestatus.com/">Cloudflare Status</a> 網站查看各國節點狀況。</p>
+<p><img src="./images/day-02/image-04.png" alt="Day 02 圖 4" /></p>
+<h3 id="結語-1"><a class="header" href="#結語-1">結語</a></h3>
+<p>老實講 Cloudflare 企業方案不是人人消費得起，所以我們可以先從基本款開始體驗。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-3-%E7%B6%B2%E5%9F%9F%E8%A8%AD%E5%AE%9A-794d3560caa5">[ Day3] 網域設定 — 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day3-網域設定--30-天入門-cloudflare"><a class="header" href="#day3-網域設定--30-天入門-cloudflare">[Day3] 網域設定 — 30 天入門 Cloudflare</a></h1>
+<p>本文會說明如何將自己的網域註冊到 Cloudflare 上，並開始使用 Cloudflare。首先需要將您的域名設定到 Cloudflare 上。以下是一些簡單的步驟，可以幫助您完成這項任務。</p>
+<h3 id="步驟-1註冊-cloudflare-帳戶"><a class="header" href="#步驟-1註冊-cloudflare-帳戶">步驟 1：註冊 Cloudflare 帳戶</a></h3>
+<p>首先，您需要<a href="https://dash.cloudflare.com/sign-up">註冊</a>一個 Cloudflare 帳戶。註冊過程非常簡單，只需要提供您的電子郵件地址和密碼即可。在完成註冊後，您將進 入Cloudflare 的<a href="https://dash.cloudflare.com/">Dashboard</a>。</p>
+<h3 id="步驟-2購買網域"><a class="header" href="#步驟-2購買網域">步驟 2：購買網域</a></h3>
+<p>您可以使用在 GoDaddy 或 Gandi 購買的網域，下一步將 DNS 交給 Cloudflare 代管，或是在 Cloudflare 的網域註冊中購買。</p>
+<h3 id="步驟-3新增網站"><a class="header" href="#步驟-3新增網站">步驟 3：新增網站</a></h3>
+<p>接下來，您需要將您的網站新增到 Cloudflare 上。在 Dashboard 中，點擊「新增網站」按鈕，然後輸入您的網域，選擇免費方案。接下來，Cloudflare 會掃描您的網站，確定它是否已經在他們的系統中存在。</p>
+<p>如果網站還沒有在 Cloudflare 系統中註冊，您需要手動設置 DNS 紀錄，請依 Cloudflare 網站上說明設定 NS 紀錄，Cloudflare 會自動掃描現有的 DNS 紀錄，如果有錯誤或遺漏的地方，請更正或新增，所以建議先從舊的 DNS 伺服器匯出紀錄。</p>
+<h3 id="步驟-4查看儀表板"><a class="header" href="#步驟-4查看儀表板">步驟 4：查看儀表板</a></h3>
+<p>當你的網域 NS 設定到 Cloudflare 後，就會看到網域狀態是使用中，免費方案沒有限制網域數量，可以一直增加。</p>
+<p>若是不希望整個網域的 DNS 都交給 Cloudflare 管理，也不想修改 NS 紀錄，可以透 過CNAME 方式將網域交給 Cloudflare 管理，需要 Business 以上的授權才能使用，詳見<a href="https://developers.cloudflare.com/dns/zone-setups/partial-setup/">官方文件</a>。</p>
+<h3 id="結語-2"><a class="header" href="#結語-2">結語</a></h3>
+<p>將域名設定到 Cloudflare 上是一個非常簡單的過程，只需要簡單的操作就能完成。使用 Cloudflare 的服務可以為你的網站提供更高的安全性和性能，同時還能節省成本和時間，讓你的網站更加穩定和快速。</p>
+<p>如果你還沒有使用 Cloudflare 的服務，現在就去試試吧！</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-4-dns-6344ebb70b02">[Day4] DNS 代管 — 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day4-dns-代管--30-天入門-cloudflare"><a class="header" href="#day4-dns-代管--30-天入門-cloudflare">[Day4] DNS 代管 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-04/image-01.png" alt="Day 04 圖 1" /></p>
+<p>DNS 代管是 Cloudflare 所有功能的起點，如果你的網域沒有開啟 Proxy 設定，則無法受到 Cloudflare 的操作與保護。今天就來說明一下 Cloudflare DNS 是什麼，以及和坊間其他 DNS 服務（如 Godaddy、Gandi）有什麼差別。</p>
+<h3 id="關於-cloudflare-dns"><a class="header" href="#關於-cloudflare-dns">關於 Cloudflare DNS</a></h3>
+<p>Cloudflare DNS 是一種域名解析服務，可以將網站的域名轉換成 IP 地址，讓瀏覽器能夠正確地造訪網站。如果對於 DNS 原理不太熟悉，可以先看看<a href="https://www.cloudflare.com/zh-tw/learning/dns/what-is-dns/">官方說名</a>。</p>
+<p>Cloudflare DNS 的特點是速度快、安全可靠，可以有效地提高網站的造訪速度和安全性，而使用 Cloudflare DNS 有以下優點：</p>
+<ol>
+<li>快速：Cloudflare 的全球分佈式 DNS 網路能夠提供快速的解析服務，讓網站能夠更快地載入。</li>
+<li>安全：Cloudflare 的 DNS 服務支援 DNS over HTTPS（DoH）和 DNS over TLS（DoT），能夠加密 DNS 查詢，保護使用者的隱私和安全。</li>
+<li>可靠：Cloudflare 的 DNS 網路具有高可用性和容錯能力，能夠有效減少 DNS 解析的故障時間。尤其自行維護 DNS 伺服器容易成為攻擊目標，將DNS 交給 Cloudflare 可降低風險。</li>
+</ol>
+<p>設置 Cloudflare DNS 很簡單，只需要在 Cloudflare 的控制面板中新增 DNS 紀錄即可。下面是具體的步驟：</p>
+<ol>
+<li>登錄 Cloudflare 帳戶，進入Dashboard。</li>
+<li>點擊「DNS」，進入 DNS 設置頁面。</li>
+<li>點擊「新增記錄」按鈕，選擇要新增的 DNS 記錄類型（如 A、CNAME、MX 等）。</li>
+<li>填寫相應的 DNS 記錄資訊，包括主機名稱、IP 地址等，並選擇要不要使用 Proxy。</li>
+<li>點擊「儲存」按鈕，完成 DNS 設置。</li>
+</ol>
+<p><img src="./images/day-04/image-02.png" alt="Day 04 圖 2" /></p>
+<h3 id="關於-proxy"><a class="header" href="#關於-proxy">關於 Proxy</a></h3>
+<p>與坊間其他 DNS 服務不同的地方在於，Cloudflare DNS 有 Proxy 功能，這邊的 Proxy 指的是反向代理 (Reverse Proxy)，關於反向代理的介紹可以看看<a href="https://www.cloudflare.com/zh-tw/learning/cdn/glossary/reverse-proxy/">官方文件</a>。簡單來說，就是進來到網域的流量，都會先經過 Cloudflare 伺服器，再反向代理到你的主機。</p>
+<p>以下說明，如果開啟 Proxy 的話會有哪些優點：</p>
+<ul>
+<li>負載平衡：傳統上我們會仰賴地端或是雲端的 Load Balancer，避免伺服器異常，開啟 Proxy 可以在 Cloudflare 做負載平衡。</li>
+<li>防止攻擊：由於我們的伺服器不是使用者接觸的第一線，可以由Cloudflare 幫忙抵擋如 DDOS 的攻擊，也可以開啟 WAF 做防護。</li>
+<li>快取：Cloudflare 會協助快取靜態資源，降低後端伺服器壓力。</li>
+<li>隱藏 IP：當開啟 Proxy 後會發現，網域的 DNS 解析出來的 IP 都會是Cloudflare IP，可以隱藏伺服器實際的 IP。</li>
+<li>SSL 加密：將 SSL 憑證放到 Cloudflare 上進行統一管理</li>
+<li>HTTPS 封包修改：由於網路流量都會經過 Cloudflare，也在 Cloudflare 上做 SSL 的加解密，因此可以修改任意 HTTPS 封包的 header 與 body。</li>
+</ul>
+<p>簡單來說，網域需要開啟 Proxy 才能享受到 Cloudflare 防護、修改等功能；否則就只是普通的 DNS，網路流量都不會經過 Cloudflare。</p>
+<p><img src="./images/day-04/image-03.png" alt="Day 04 圖 3" /></p>
+<p>反向代理說明，擷取自 <a href="https://www.cloudflare.com/zh-tw/learning/cdn/glossary/reverse-proxy/">https://www.cloudflare.com/zh-tw/learning/cdn/glossary/reverse-proxy/</a></p>
+<p>那該如何評估什麼網域要開啟 Proxy，簡單來說，如果你這個網域只有網頁服務 (https、http) 就可以開；若這個網域包含其他對外 TCP 服務（smtp、 imap、mysql、MX 伺服器等）就不要開，否則服務會無法連線，原因為Proxy 預設只服務網頁流量，若是要支援其他 TCP、UDP，則要另外購買 Cloudflare Spectrum。</p>
+<h3 id="proxy-的-ip-與-port"><a class="header" href="#proxy-的-ip-與-port">Proxy 的 IP 與 Port</a></h3>
+<p>所有相同和網域解析出來的 Proxy IP 會是同一組，如 a.example.com、b.example.com 解析出來的 IP 會相同，可以透過 nslookup 找到自己網域的 IP。</p>
+<p>由於 Proxy 只支援 HTTP 的功能，但我的伺服器上有其他 Port 也是網頁該怎麼辦？其實 Cloudflare Proxy 也是支援多個不同的 Port，只是除了 80、443 以外都不會被 Cache，更多資訊請看<a href="https://developers.cloudflare.com/fundamentals/get-started/reference/network-ports/">官方文件</a>。</p>
+<p>Proxy Ports：</p>
+<ul>
+<li>http: 80, 8080, 2052, 2082, 2086, 2095</li>
+<li>https: 443, 2053, 2083, 2087, 2096, 8443</li>
+</ul>
+<h3 id="dns-的其他設定"><a class="header" href="#dns-的其他設定">DNS 的其他設定</a></h3>
+<p>到 Dashboard 的 DNS 可以開啟 DNSSEC、CNAME 展平功能，加強防護與提升解析速度。</p>
+<p><img src="./images/day-04/image-04.png" alt="Day 04 圖 4" /></p>
+<h3 id="結語-3"><a class="header" href="#結語-3">結語</a></h3>
+<p>我們需要開啟 Cloudflare DNS 的P roxy，才能有後續防護與後面即將介紹的更進階功能，但開啟後也會導致只能對外有 HTTP 的流量，不過基本上基於安全性，我們也應該只對外開放 HTTP 流量就好。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-5-ssl-tls-c4e322aa1d4f">[Day5] <strong>SSL/TLS</strong>— 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day5-ssltls--30-天入門-cloudflare"><a class="header" href="#day5-ssltls--30-天入門-cloudflare">[Day5] SSL/TLS — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-05/image-01.png" alt="Day 05 圖 1" /></p>
+<p><a href="https://chouhsiang.medium.com/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-4-dns-6344ebb70b02">前一篇</a>說明了 DNS 與 Proxy 的機制，當我們的網域有開啟 Proxy 後，就會需要使用 Cloudflare 上到 SSL 憑證，接著就說明 Cloudflare SSL/TLS 有哪些功能。</p>
+<h3 id="ssltls"><a class="header" href="#ssltls">SSL/TLS</a></h3>
+<p>SSL (Secure Sockets Layer) 和 TLS (Transport Layer Security) 是加密協議，主要用來保障網站傳輸的敏感資訊，例如信用卡號、密碼等，避免被第三方竊取。使用 SSL/TLS 的網站在瀏覽器網址列上會顯示一個鎖頭符號，表示這個網站使用了安全的加密協議。</p>
+<p><img src="./images/day-05/image-02.png" alt="Day 05 圖 2" /></p>
+<p>透過 SSL/TLS 加密傳輸的資料，只有在發送者和接收者之間才能被解讀，第三方無法獲取和破解這些資料，這意味著 SSL/TLS 可以保障網站使用者的隱私和數據安全，防止資料遭到竊取和濫用。</p>
+<p>Cloudflare 透過在邊緣節點做 SSL 的加解密，就可以修改 http 封包內容，並做到更多進階的功能。到 Dashboard 的 SSL/TLS，可以看到目前的加密模式，這邊建議設定為「完整」。以下說明這幾個選擇的差異：</p>
+<ul>
+<li>**關閉：**沒有任何訪客可以透過 HTTPS 檢視您的網站；系統會將他們重新導向至 HTTP。</li>
+<li>**彈性：**您無法在原點上設定 HTTPS 支援，即使是使用對您的網站無效的憑證。訪客可以透過 HTTPS 存取您的網站，但透過 HTTP 建立連至原點的連線。</li>
+<li>**完整：**您的原點支援 HTTPS，但安裝的憑證不符合您的網域或屬於自我簽署型。Cloudflare 將透過 HTTPS 連結至您的原點，但不會驗證憑證。</li>
+<li>**完整 (嚴格)：**您的原點已安裝有效憑證 (未過期且由信任的 CA 或 Cloudflare 原點 CA 簽署)。Cloudflare 將透過 HTTPS 連結並驗證每個要求的憑證。</li>
+</ul>
+<p>設定到完整可以確保，使用者到 Cloudflare、Cloudflare 到伺服器之間的網路流量都有加密。更多關於SSL的說明可以參考<a href="https://developers.cloudflare.com/ssl/">官方文件</a>。</p>
+<p><img src="./images/day-05/image-03.png" alt="Day 05 圖 3" /></p>
+<p>我們在 Cloudflare Dashboard 會看到左邊工具列有三種憑證：邊緣憑證、用戶端憑證、原始伺服器憑證，這三個分別是什麼呢？以下進行簡單說明。</p>
+<h3 id="邊緣憑證"><a class="header" href="#邊緣憑證">邊緣憑證</a></h3>
+<p>邊緣憑證代表使用者造訪網域所看到的憑證，就是指一般我們外面購買的SSL 憑證或是免費憑證 <a href="https://letsencrypt.org/zh-tw/">Let’s Encrypt</a> 等，若是在地端我們也要定期去更新SSL 憑證，否則使用者瀏覽器會看到憑證過期的資訊。更多關於邊緣憑證的說明可以參考<a href="https://developers.cloudflare.com/ssl/edge-certificates/">官方文件</a>。</p>
+<p>Cloudflare 提供免費的 Wildcard 邊緣憑證，並且會自動更新，如果是Business 以上的使用者，不僅可以上傳自定義憑證，Cloudflare 也會幫忙準備備用憑證以供切換。另外訂購的進階憑證可以選擇 DigiCert、Let’s Encrypt、Google Trust Services 簽的憑證。</p>
+<p><img src="./images/day-05/image-04.png" alt="Day 05 圖 4" /></p>
+<p>邊緣憑證還有更多進階功能可以選擇，例如一律使用 HTTPS、HSTS、TLS 版本等功能。</p>
+<p><img src="./images/day-05/image-05.png" alt="Day 05 圖 5" /></p>
+<p>TLS 版本建議使用 1.2 以上，1.1 以下已經棄用。</p>
+<p><img src="./images/day-05/image-06.png" alt="Day 05 圖 6" /></p>
+<p>TLS 版本，擷取自 <a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">https://en.wikipedia.org/wiki/Transport_Layer_Security</a></p>
+<h3 id="結語-4"><a class="header" href="#結語-4">結語</a></h3>
+<p>過往我們自己更新憑證是滿麻煩的事情，還有可能會遺忘，我們透過Cloudflare 就可以管理整個網域下所有的 SSL 憑證，使用起來非常方便。下一篇會繼續介紹用戶端憑證、原始伺服器憑證。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-6-ssl-tls%E7%BA%8C-36071d194b65">[Day6] SSL/TLS 續 — 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day6-ssltls-續--30-天入門-cloudflare"><a class="header" href="#day6-ssltls-續--30-天入門-cloudflare">[Day6] SSL/TLS 續 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-06/image-01.png" alt="Day 06 圖 1" /></p>
+<p>延續<a href="https://chouhsiang.medium.com/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-5-ssl-tls-c4e322aa1d4f">上篇</a>內容，接著來說明用戶端憑證、原始伺服器憑證。在我們的伺服器會放原始的伺服器憑證，如果要在原始伺服器確認來源是否來自Cloudflare，可以檢查 Cloudflare 的用戶端憑證，如下圖所示。</p>
+<p><img src="./images/day-06/image-02.png" alt="Day 06 圖 2" /></p>
+<h3 id="原始伺服器憑證"><a class="header" href="#原始伺服器憑證">原始伺服器憑證</a></h3>
+<p>我們可以在「原始伺服器憑證」的後台產生憑證，並放到伺服器上。該憑證是免費的，可以選擇加密演算法並針對 Domain 進行簽發，憑證有效期限最長可達 15 年。</p>
+<p>但其實我們在 SSL 模式選擇「完整」模式的時候，並不會檢查憑證是否過期或是否為合法根憑證，所以其實拿任何一張可以加解密的憑證、自簽憑證都可以當作原始伺服器憑證。更多關於原始伺服器憑證的說明可以參考<a href="https://developers.cloudflare.com/ssl/origin-configuration/">官方文件</a>。</p>
+<p><img src="./images/day-06/image-03.png" alt="Day 06 圖 3" /></p>
+<p><img src="./images/day-06/image-04.png" alt="Day 06 圖 4" /></p>
+<h3 id="用戶端憑證"><a class="header" href="#用戶端憑證">用戶端憑證</a></h3>
+<p>使用者可以確認伺服器憑證是否為合法，但伺服器該如何確認使用者是否為合法來源？這就需要用到用戶端憑證。我們可以在 Cloudflare Dashboard 產生用戶端憑證，並讓我們的伺服器進行驗證，這個功能比較少用到，因為檢查用戶端憑證不是必須的，更多用戶端憑證資訊請參考<a href="https://developers.cloudflare.com/ssl/client-certificates/">官方文件</a>。</p>
+<p><img src="./images/day-06/image-05.png" alt="Day 06 圖 5" /></p>
+<h3 id="認證的原點提取"><a class="header" href="#認證的原點提取">認證的原點提取</a></h3>
+<p>認證的原點提取 (Authenticated Origin Pulls) 在原始伺服器設定底下，可讓您使用 TLS 用戶端憑證，以加密方式驗證傳送至原始伺服器的要求是否來自於 Cloudflare。這可防止用戶端將要求略過 Cloudflare 所提供的安全措施 (例如 IP 及 Web 應用程式防火牆、記錄及加密) 而直接傳送至原始伺服器。更多說明請閱讀<a href="https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/">官方文件</a>。</p>
+<p><img src="./images/day-06/image-06.png" alt="Day 06 圖 6" /></p>
+<p>當有不法份子知道你的伺服器實際 IP 時，可以將 IP 設定 DNS 到他的網域，就能繞過在 Cloudflare 上的設定，我們的後端則需要新增檢查原始伺服器憑證的機制，確保來源是我們核准的 Cloudflare 節點。網路上也有其他<a href="https://www.petefreitag.com/item/927.cfm">教學</a>用在 NGINX 或 Apache 上。</p>
+<h3 id="結語-5"><a class="header" href="#結語-5">結語</a></h3>
+<p>我們可以在 Cloudflare Dashboard 管理我們各種憑證，來確保我們伺服器是安全的，由於 Cloudflare 使用公有網路而非私人網路，我們需要了解到有哪些防護手法可以阻止別人存取我們的伺服器，之後也會說明原始伺服器防護的手法。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-7-cache-e561b02fbe56">[Day7] Cache — 30 天入門 Cloudflare</a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day7-cache--30-天入門-cloudflare"><a class="header" href="#day7-cache--30-天入門-cloudflare">[Day7] Cache — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-07/image-01.png" alt="Day 07 圖 1" /></p>
+<h1 id="day7-cache--30-天入門-cloudflare-1"><a class="header" href="#day7-cache--30-天入門-cloudflare-1"><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-6-ssl-tls%E7%BA%8C-36071d194b65">[Day7] Cache — 30 天入門 Cloudflare</a></a></h1>
+<p>我們會需要 CDN，主要是希望避免伺服器被攻擊、減輕伺服器運算壓力，此時便會用到 Cache 來暫存內容。</p>
+<p>Cloudflare Cache 是 Cloudflare CDN 的一部分，它使用全球分佈式的 CDN 網路，在全球節點上快速存儲和傳遞您的網站內容。Cache 通常是指存儲在 CDN 節點中的靜態內容，例如圖像、CSS、JavaScript 檔案等。</p>
+<p>Cloudflare Cache 可以大幅提高網站的載入速度，減少伺服器的負載，從而改善使用者體驗和 SEO。當有人造訪您的網站時，他們的請求首先會被發送到 Cloudflare CDN 上最近的節點，如果該節點中已經存有您的網站內容，那麼 CDN 節點會立即返回網站內容，而不是去您的伺服器上讀取。這樣可以節省大量時間和帶寬。更多 Cloudflare Cache 說明可以看<a href="https://developers.cloudflare.com/cache/">官方文件</a>。</p>
+<h3 id="cache-設定"><a class="header" href="#cache-設定">Cache 設定</a></h3>
+<p>預設 Cloudflare 就會幫你開啟快取，也可以在後台調整快取的設定，如手動清除快取、快取等級，您可以設定 Cloudflare 的 CDN 將靜態內容依下列等級加入快取：</p>
+<ul>
+<li>**無查詢字串：**僅在無查詢字串時從快取傳遞檔案。</li>
+<li>**忽略查詢字串：**無論查詢字串，向所有人都傳遞相同資源。</li>
+<li>**標準：**依查詢字串變化，每次供應不同資源。</li>
+</ul>
+<p>要注意的是，Cloudflare 預設並不快取 HTML 內容。若有需要，可建立網頁規則來<a href="https://developers.cloudflare.com/cache/best-practices/customize-cache">快取靜態 HTML 內容</a>。</p>
+<p>從<a href="https://developers.cloudflare.com/cache/about/default-cache-behavior">官方文件</a>中可以知道，決定會不會被 Cache 是看檔案的副檔名，只有以下副檔名的檔案會被快取，而會看到除了 JS、CSS、圖片外，很多檔案也都會被 Cache，若是某些檔案需要後端檢查權限才能取得，則應將檔案路徑略過快取，避免檔案外洩。</p>
+<p>另外還有 Always Online 功能，當網站壞掉的時候可以使用 Web Archive 撐一段時間；如果正在開發中，不需要網站被 Cache 就可以開啟開發模式。</p>
+<h3 id="cache-rules"><a class="header" href="#cache-rules">Cache Rules</a></h3>
+<p>如果要修改 Cache 規則，有兩個方法可以做到，第一個方法是，在 Caching 的 Cache Rules 可以設定要快取或不快取的規則。</p>
+<p>第二個方法是在規則的網頁規則中也能設定快取規則。</p>
+<h3 id="其他功能"><a class="header" href="#其他功能">其他功能</a></h3>
+<p>如果想看到 Cache 的概觀圖表，則需要 Pro 以上的授權才有，效果如下：</p>
+<p>其他功能還有 Tiered Cache、快取保留等進階功能可以開啟，請參考下圖說明。</p>
+<h3 id="結語-6"><a class="header" href="#結語-6">結語</a></h3>
+<p>Cloudflare 預設就會開啟 Cache 功能，為了避免不該 Cache 的路徑被 Cache，我們需要檢查服務是否有這種狀況，以避免資料外洩。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-8-rules-8bed6a4caf9a"><strong>[Day8] Rules — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day8-rules--30-天入門-cloudflare"><a class="header" href="#day8-rules--30-天入門-cloudflare">[Day8] Rules — 30 天入門 Cloudflare</a></h1>
+<p>當我們的網路流量進入 Cloudflare 後，我們可以修改裡面任何內容，再將網路流量反向代理到原始伺服器，本篇就來說說如何透過 Cloudflare Rules 來修改。</p>
+<p>Cloudflare Rules 是 Cloudflare 的一項功能，它可以讓使用者根據不同的條件和規則，進行網路流量的自定義控制和管理。這些條件和規則可以基於各種不同的因素，例如瀏覽器的 User Agent、IP 地址、國家或地區等等。</p>
+<p>Cloudflare Rules 可以根據不同的需求來進行設置，如阻止惡意流量、限制機器人訪問、防止 DDoS 攻擊、限制特定國家或地區的訪問、重新導向流量等等。更多Cloudflare Rules介紹可以參考<a href="https://developers.cloudflare.com/rules/">官方文件</a>。</p>
+<h3 id="網頁規則"><a class="header" href="#網頁規則">網頁規則</a></h3>
+<p>網頁規則可讓您控制指定的 URL 會觸發哪些 Cloudflare 設定。每個 URL 只會觸發一個網頁規則，並支援正規表達式。</p>
+<p>不同付費方案能用的規則數也不同，<a href="https://developers.cloudflare.com/support/page-rules/understanding-and-configuring-cloudflare-page-rules-page-rules-tutorial/">官方文件</a>中提到免費版就只能有三筆。</p>
+<p>如下範例，我建立一個網頁跳轉的規則，當有人造訪 a.twcanhelp.me 時，會自動302 跳轉到 Google。其他更多挑選設定可以再研究一下。</p>
+<h3 id="configuration-rules"><a class="header" href="#configuration-rules">Configuration Rules</a></h3>
+<p>接著講到 Configuration Rules，與上面網頁規則差異在於，網頁規則針對特定網址進行設定，Configuration Rules 可以設定在多個網域上，能調整的設定也不太一樣，可以參考<a href="https://developers.cloudflare.com/rules/configuration-rules/">官方文件</a>。</p>
+<h3 id="轉換規則"><a class="header" href="#轉換規則">轉換規則</a></h3>
+<p>轉換規則用來在邊緣調整要求和回應的 URI 路徑、查詢字串和 HTTP 標頭。意思是說可修改使用者進來的封包內容，再傳到後端伺服器。更多說明參考<a href="https://developers.cloudflare.com/rules/transform/">官方文件</a>。</p>
+<p>主要有以下功能：改寫URL、修改要求標頭、修改回應標頭、受控轉換。試過會知道也不是什麼 header 都可以修改，有些較機敏的會被禁止修改。</p>
+<p>受控轉換可以新增或移除一些 Cloudflare 提供的標頭。</p>
+<h3 id="重新導向轉接規則"><a class="header" href="#重新導向轉接規則">重新導向轉接規則</a></h3>
+<p>重新導向轉接規則可以設定多筆來源的 301、302 跳轉，網頁規則也有一樣的功能，較複雜的跳轉可以在這邊進行設定。</p>
+<h2 id="origin-rules"><a class="header" href="#origin-rules">Origin Rules</a></h2>
+<p>Origin Rules 可以修改目標的 port 不是到預設的 443port。</p>
+<h3 id="結語-7"><a class="header" href="#結語-7">結語</a></h3>
+<p>傳統上我們會在 NGINX、Apache、Caddy 上建立各種規則，在 Cloudflare 也能做到一樣的事情，如果要做到更複雜的邏輯，後續會介紹使用 Worker 來達成。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-9-%E7%B6%B2%E8%B7%AF%E8%88%87%E8%87%AA%E8%A8%82%E7%B6%B2%E9%A0%81-7cb79f1aacf0"><strong>[Day9] 網路與自訂網頁 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day9-網路與自訂網頁--30-天入門-cloudflare"><a class="header" href="#day9-網路與自訂網頁--30-天入門-cloudflare">[Day9] 網路與自訂網頁 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-09/image-01.png" alt="Day 09 圖 1" /></p>
+<p>在 Cloudflare 中有許多網路設定可以決定是否開啟，也可以自定義錯誤頁面的資訊，本篇來簡單說明一下。</p>
+<h3 id="網路"><a class="header" href="#網路">網路</a></h3>
+<p>在網路設定中我們可以開啟如 HTTP/2、HTTP/3、WebSocket、gRPC 等設定，比較常遇到的問題是，免費版只允許最大上傳檔案大小為 100MB，企業方案最大可以到 500MB。</p>
+<p><img src="./images/day-09/image-02.png" alt="Day 09 圖 2" /></p>
+<p><img src="./images/day-09/image-03.png" alt="Day 09 圖 3" /></p>
+<h3 id="自訂網頁"><a class="header" href="#自訂網頁">自訂網頁</a></h3>
+<p>自訂網頁可以個人化 Cloudflare 向訪客呈現的錯誤和查問頁，避免顯示一些錯誤訊息出來，但需要升級到 Pro 以上才能使用，可以個人化的選項如下：</p>
+<p><img src="./images/day-09/image-04.png" alt="Day 09 圖 4" /></p>
+<p><img src="./images/day-09/image-05.png" alt="Day 09 圖 5" /></p>
+<h3 id="結語-8"><a class="header" href="#結語-8">結語</a></h3>
+<p>基本上 Cloudflare 網路支援我們各種使用情境，使用自訂網頁也能統一管理錯誤訊息呈現的頁面。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-10-waf-a917272cbb55"><strong>[Day10] WAF — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day10-waf--30-天入門-cloudflare"><a class="header" href="#day10-waf--30-天入門-cloudflare">[Day10] WAF — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-10/image-01.png" alt="Day 10 圖 1" /></p>
+<p>Cloudflare WAF (Web Application Firewall) 是 Cloudflare 提供的一種安全性功能，它能夠阻擋大多數的攻擊，並且提供一個可組態的安全性策略。</p>
+<p>WAF 的主要功能是檢查網站流量，並且在檢測到惡意流量時自動阻止攻擊，從而保護網站免受常見的攻擊類型，例如 SQL 隱碼攻擊、跨站腳本攻擊、跨站點請求偽造等等。</p>
+<p>Cloudflare WAF 使用 OWASP (Open Web Application Security Project) 標準，這是一套開放的 Web 應用程式安全性標準。WAF 支援超過 40 種網路攻擊，其中包括 SQL 隱碼攻擊、跨站腳本攻擊、命令注入、檔案包含攻擊、HTTP 篡改攻擊、HTTP 錯誤代碼攻擊、DOS/DDOS 攻擊等。</p>
+<p>Cloudflare WAF 可以針對各種請求執行操作，例如阻止、記錄、受控的查問和允許，這些操作可以基於某些條件進行，例如來源 IP、URL 路徑、query string、HTTP 標頭等等。此外，它還支援自定義規則和規則優先級，以及黑名單和白名單等功能。</p>
+<p>在 Cloudflare Dashboard 網路安全中可以針對 WAF 進行設定。</p>
+<p><img src="./images/day-10/image-02.png" alt="Day 10 圖 2" /></p>
+<h3 id="waf-自訂規則"><a class="header" href="#waf-自訂規則">WAF 自訂規則</a></h3>
+<p>我們可以使用自訂規則保護您的網站和 API 免於惡意流量攻擊。設定風險降低準則和動作以提高安全性。</p>
+<p>我們在自訂規則中新增一筆，可以選擇以下幾種動作：</p>
+<ul>
+<li>受控的訪問：視要求而定，向用戶端提出非互動式查問或 CAPTCHA 查問</li>
+<li>紀錄：Cloudflare 紀錄中，符合要求的紀錄</li>
+<li>封鎖：封鎖相符的要求並停止評估其他規則</li>
+<li>JS查問：向發出要求的用戶端提出 JavaScript 查問</li>
+<li>跳過：針對符合的要求，跳過 WAF 功能或停用特定的 Cloudflare 安全性產品</li>
+<li>互動式查問：將向訪客提出互動式查問。不鼓勵使用此動作，請考慮改用更方便使用的受控的查問。</li>
+</ul>
+<p>其中受控的查問、JS 查問、互動式查問都是透過前端檢查來抵擋攻擊，建議使用受控的查問，他們之間的差異可以看<a href="https://developers.cloudflare.com/fundamentals/get-started/concepts/cloudflare-challenges/">官方文件</a>。這種 JS 防禦的手法也是有缺點，會影響到網站的 SEO。</p>
+<p><img src="./images/day-10/image-03.png" alt="Day 10 圖 3" /></p>
+<h3 id="限速規則"><a class="header" href="#限速規則">限速規則</a></h3>
+<p>限速規則使用限速規則保護您的網站和 API 免於惡意流量攻擊。設定風險降低準則和動作以提高安全性。</p>
+<p>可用於限制同一 IP 地址或同一用戶對您的網站發送的請求量。這樣做有助於保護您的網站免受 DDoS 攻擊、爬蟲攻擊、暴力破解和其他形式的惡意攻擊。當訪問者超過了限速規則所設定的閾值時，Cloudflare WAF 將自動拒絕他們的請求</p>
+<p><img src="./images/day-10/image-04.png" alt="Day 10 圖 4" /></p>
+<h3 id="受控規則"><a class="header" href="#受控規則"><strong>受控規則</strong></a></h3>
+<p>受控規則是由 Cloudflare 提供的預定義規則集，用於保護網站免受常見的攻擊和漏洞利用。這些規則是由 Cloudflare 的安全團隊和專家團隊維護和更新的，可幫助您快速部署強大的網站安全控制。</p>
+<p>Cloudflare WAF 受控規則包括以下類別如下圖，包含洩漏認證檢查、受控規則集、OWASP 核心規則集，若要更多規則集就要找 Cloudflare 談。</p>
+<p>由於開了這些 WAF 容易造成網站上傳功能異常，需要額外將路徑加到白名單。</p>
+<p><img src="./images/day-10/image-05.png" alt="Day 10 圖 5" /></p>
+<h3 id="工具"><a class="header" href="#工具">工具</a></h3>
+<p>除了前面講的功能外，我們還能夠過 IP 來源或是國家進行設定規則，也可以檢查訪問者的 Client Agent，還能鎖定特定 IP 才能造訪的規則。</p>
+<p><img src="./images/day-10/image-06.png" alt="Day 10 圖 6" /></p>
+<p><img src="./images/day-10/image-07.png" alt="Day 10 圖 7" /></p>
+<h3 id="報表"><a class="header" href="#報表">報表</a></h3>
+<p>WAF 還提供了即時報告，可讓使用者輕鬆監視攻擊，瞭解攻擊類型和來源 IP 等資訊。如果您需要更深入的分析，Cloudflare 還提供了分析報告和圖表，這些報告和圖表可以幫助您更好地瞭解網站的安全狀態和趨勢。</p>
+<p><img src="./images/day-10/image-08.png" alt="Day 10 圖 8" /></p>
+<p><img src="./images/day-10/image-09.png" alt="Day 10 圖 9" /></p>
+<h3 id="結語-9"><a class="header" href="#結語-9">結語</a></h3>
+<p>Cloudflare WAF 提供了可靠的網站安全保護，能夠檢測並阻止大多數的網路攻擊，並提供了高度可組態的安全策略，讓使用者可以根據自己的需要訂製安全性規則。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-11-ddos%E9%98%B2%E8%AD%B7-dc57de5d5633"><strong>[Day11]DDoS 防護 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day11-ddos-防護--30-天入門-cloudflare"><a class="header" href="#day11-ddos-防護--30-天入門-cloudflare">[Day11] DDoS 防護 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-11/image-01.png" alt="Day 11 圖 1" /></p>
+<p>Cloudflare 提供了多種 DDoS 防護功能，以幫助保護您的網站免受分散式阻斷服務 (DDoS) 攻擊。</p>
+<p>並可以做到以下幾點：</p>
+<ol>
+<li>DDoS 防護：Cloudflare DDoS 防護可將攻擊流量定向到 Cloudflare 的全球數百個數據中心，以分散攻擊流量。這使得 Cloudflare 能夠輕鬆地應對大規模的 DDoS 攻擊，不會干擾您的網站性能。</li>
+<li>隨時保護：Cloudflare DDoS 防護可以在攻擊開始時立即啟動，無需任何操作，這意味著您的網站將立即受到保護，而不用等待手動開啟。</li>
+<li>人機驗證：Cloudflare DDoS 防護可基於風險進行動態人機驗證，以確保您的網站僅受到正常的流量訪問。如果 Cloudflare 懷疑訪問者是機器人或惡意行為，將要求使用者進行驗證，以確保您的網站免受機器人和攻擊的影響。</li>
+<li>自定義防護：Cloudflare DDoS 防護還提供了許多自定義選項，例如根據攻擊的類型和特徵進行防護設置，以及設置適當的檢測規則以監測網站流量。</li>
+</ol>
+<h3 id="機器人防護設定"><a class="header" href="#機器人防護設定">機器人防護設定</a></h3>
+<p>網路安全中的機器人，可以針對不良機器人流量進行阻擋，需要更多進階功能需要購買 Pro 以上，才能使用超級機器人對抗模式。</p>
+<p><img src="./images/day-11/image-02.png" alt="Day 11 圖 2" /></p>
+<h3 id="ddos-防護設定"><a class="header" href="#ddos-防護設定">DDoS 防護設定</a></h3>
+<p>Cloudflare 預設就已經進行 DDoS 保護，但實務上會發現 Cloudflare 並不能完全清洗 DDoS 的攻擊，可以自定義 DDoS 的設定來強化防護。</p>
+<p><img src="./images/day-11/image-03.png" alt="Day 11 圖 3" /></p>
+<p><img src="./images/day-11/image-04.png" alt="Day 11 圖 4" /></p>
+<h3 id="安全等級"><a class="header" href="#安全等級">安全等級</a></h3>
+<p>在網路安全中的設定可以設定安全等級，決定了哪些訪客會看到查問頁。分成以下幾種等級，官方建議使用預設的中等。</p>
+<ul>
+<li>基本關閉：僅查問危害最大的不良訪客</li>
+<li>低：僅查問威脅最大的訪客</li>
+<li>中：查問中度威脅的訪客及最具威脅的訪客</li>
+<li>高：查問所有曾在過去 14 天內出現威脅行為的訪客</li>
+<li>I’m Under Attack!：僅應於網站實際遭受 DDoS 攻擊時使用</li>
+</ul>
+<p><img src="./images/day-11/image-05.png" alt="Day 11 圖 5" /></p>
+<p>I’m Under Attack! 會強制開啟受控的訪問前端驗證，可能影響您的網域上一部分動作。例如 API 存取可能被封鎖、SEO下降。只有在被 DDoS 攻擊的時候再把它打開，能有效阻擋 DDoS 攻擊。</p>
+<h3 id="結語-10"><a class="header" href="#結語-10">結語</a></h3>
+<p>Cloudflare DDoS 防護功能提供了全球化的分散式防護、即時啟動、人機驗證以及高度可定製的選項，可保護您的網站免受 DDoS 攻擊。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-11-spectrum-d22e08095ebc"><strong>[Day12] Spectrum — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day12-spectrum--30-天入門-cloudflare"><a class="header" href="#day12-spectrum--30-天入門-cloudflare">[Day12] Spectrum — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-12/image-01.png" alt="Day 12 圖 1" /></p>
+<p>我們前面講到各種反向代理、防護都是針對 HTTP，要做 HTTP 以外的流量管理與防護就要透過 Spectrum，而 Spectrum 是需要額外付費的功能。</p>
+<p>Spectrum 是一個網路安全服務，可以保護您的網路資源不受 DDoS、TCP SYN Flood、UDP Flood、ICMP Flood 和其他類型的攻擊。它通過將您的網路資源與 Cloudflare 的全球內容傳遞網路 (CDN) 相結合，為您的應用程式提供強大的防護和可用性。</p>
+<p>Spectrum 可以支援 TCP、UDP、SSH 和 RDP 等多種協議，您可以使用它來保護 Web、遊戲、郵件和其他服務。可以用於如SMTP、IMAP、POP、LDAP、DNS 等對外 TCP 服務的防護。</p>
+<h3 id="計價"><a class="header" href="#計價">計價</a></h3>
+<p>根據官網資訊 Pro 與 Business 可以針對流量去加購，但僅限於 SSH、Minecraft、RDP，要使用在其他 TCP、UDP 則需要使用 Enterprise 方案。</p>
+<p><img src="./images/day-12/image-02.png" alt="Day 12 圖 2" /></p>
+<h3 id="設定"><a class="header" href="#設定">設定</a></h3>
+<p>在新增 Spectrum 的時候，可以選擇應用程式類型，並輸入目標網域與伺服器的 IP 與 Port 就完成了。</p>
+<p><img src="./images/day-12/image-03.png" alt="Day 12 圖 3" /></p>
+<h3 id="結語-11"><a class="header" href="#結語-11">結語</a></h3>
+<p>Cloudflare Spectrum 是一個強大的網路安全服務，可以為您的網路資源提供全面的保護和加速。它可以防止 DDoS 攻擊、定製安全策略、利用全球 CDN 加速網路資源，並提供詳盡的數據分析，以幫助您保護服務。如果您的網路資源經常遭受攻擊，或者您需要一個可靠的方法來保護和加速您的應用程式，那麼 Cloudflare Spectrum 是一個值得考慮的選擇。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-13-waiting-room-10b66eb110f"><strong>[Day13] Waiting Room — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day13-waiting-room--30-天入門-cloudflare"><a class="header" href="#day13-waiting-room--30-天入門-cloudflare">[Day13] Waiting Room — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-13/image-01.png" alt="Day 13 圖 1" /></p>
+<p>Cloudflare Waiting Room 是 Cloudflare 提供的一種網站保護和性能最佳化工具，它可以幫助您管理高流量期間的網站訪問，防止網站崩潰和性能下降。當您預期高流量時，例如產品發佈或線上活動等時，您可以使用 Waiting Room 避免這種情況的發生。</p>
+<p>Waiting Room 的工作原理是在您的網站前加上一個網關頁面，類似於一個等待室，當使用者訪問您的網站時，他們會先進入等待室，然後等到您確認他們的身份或其他資訊後，再轉移到您的網站。這樣可以幫助您分散高流量的訪問，防止網站崩潰，同時也可以控制造訪流量，讓您的網站能夠更好地處理造訪請求。</p>
+<p>Waiting Room 還可以提高網站的性能，因為它可以在用戶進入等待室時，將網站的頁面和內容提前緩存到 Cloudflare 的節點上。這樣，當使用者進入您的網站時，網站的頁面和內容可以更快地加載，提高了使用者體驗。</p>
+<p>另外，Waiting Room 還提供了多種自定義選項，例如設置進入等待室的使用者數量、等待時間、顯示的訊息、自定義頁面等。這樣您可以更好地控制和管理您的網站造訪。</p>
+<h3 id="設定-1"><a class="header" href="#設定-1">設定</a></h3>
+<p>在 Traffic 中可以看到 Waiting Room，而 Waiting Room 僅限 Business 以上客戶可以使用。</p>
+<p><img src="./images/day-13/image-02.png" alt="Day 13 圖 2" /></p>
+<p>填寫限制的使用者總數、每分鐘新用戶人數等資訊。</p>
+<p><img src="./images/day-13/image-03.png" alt="Day 13 圖 3" /></p>
+<p>選擇排列入列方法：先進先出、隨機、全部拒絕、透通。</p>
+<p><img src="./images/day-13/image-04.png" alt="Day 13 圖 4" /></p>
+<p>接著設定等候室要呈現的 HTML 就完成了。</p>
+<p><img src="./images/day-13/image-05.png" alt="Day 13 圖 5" /></p>
+<h3 id="結語-12"><a class="header" href="#結語-12">結語</a></h3>
+<p>Cloudflare Waiting Room 是一種非常有用的工具，可以幫助您保護您的網站，提高網站性能和使用者體驗。如果您經常面臨高流量和網站性能問題，或者您需要一個可靠的工具來控制網站訪問流量，那麼 Waiting Room 是一個值得考慮的選擇。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-14-%E8%B2%A0%E8%BC%89%E5%B9%B3%E8%A1%A1-e627f790ad1f"><strong>[Day14] 負載平衡 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day14-負載平衡--30-天入門-cloudflare"><a class="header" href="#day14-負載平衡--30-天入門-cloudflare">[Day14] 負載平衡 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-14/image-01.png" alt="Day 14 圖 1" /></p>
+<p>當今網路上的應用程式需要處理越來越多的流量，這就需要高效的負載平衡器，來保證應用程序的高可用性和性能。Cloudflare 負載平衡使用全球分佈的節點，根據使用者的地理位置和網路拓撲來最佳化流量路由，以降低延遲和故障率。</p>
+<p>Cloudflare 負載平衡可以與多種應用程式和服務整合，例如 Web 服務、應用程式服務、資料庫和存儲系統等，以提供高可用性和高性能的服務。它支援多種協議，例如 HTTP、HTTPS、TCP 和 UDP 等，可以為不同的應用程序提供定製化的路由策略和健康檢查設置。</p>
+<p>Cloudflare 負載平衡還提供了實時監視和故障轉移功能，這意味著它可以自動檢測和避免應用程序和伺服器的單點故障，以確保您的應用程序始終保持可用狀態。當故障發生時，它可以自動切換到其他可用的伺服器上，以確保您的應用程序不會受到中斷。</p>
+<h3 id="設定-2"><a class="header" href="#設定-2">設定</a></h3>
+<p>在 Cloudflare 後台選擇 Traffic 中的負載平衡，並建立負載平衡。</p>
+<p><img src="./images/day-14/image-02.png" alt="Day 14 圖 2" /></p>
+<p>輸入目標的網域。</p>
+<p><img src="./images/day-14/image-03.png" alt="Day 14 圖 3" /></p>
+<p>再來新增一個原點集區，在原點集區中可以設定目標 IP。</p>
+<p><img src="./images/day-14/image-04.png" alt="Day 14 圖 4" /></p>
+<p><img src="./images/day-14/image-05.png" alt="Day 14 圖 5" /></p>
+<p>再來可以設定流量轉送的規則，這樣就完成了。</p>
+<p><img src="./images/day-14/image-06.png" alt="Day 14 圖 6" /></p>
+<h3 id="load-balancing-analytics"><a class="header" href="#load-balancing-analytics">Load Balancing Analytics</a></h3>
+<p>我們可到 Traffic中Load Balancing Analytics 查看使用狀況。</p>
+<p><img src="./images/day-14/image-07.png" alt="Day 14 圖 7" /></p>
+<h3 id="結語-13"><a class="header" href="#結語-13">結語</a></h3>
+<p>Cloudflare 負載平衡是一種非常強大的負載平衡器，可以提高應用程序的可用性和性能，同時提供了豐富的功能和定製化選項，能滿足不同應用程序和服務的需求。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-15-apps-6bb872866089"><strong>[Day15] Apps — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day15-apps--30-天入門-cloudflare"><a class="header" href="#day15-apps--30-天入門-cloudflare">[Day15] Apps — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-15/image-01.png" alt="Day 15 圖 1" /></p>
+<p>Cloudflare Apps 是一種基於 Cloudflare 的應用商店，用於為網站新增第三方應用程式，從而擴展網站的功能和能力。Cloudflare Apps 提供了大量的應用程式和工具，可用於提高網站的性能、安全性、SEO、行銷和使用者體驗等方面。</p>
+<p>在 Cloudflare Apps 中，用戶可以選擇和安裝不同的應用程式，根據自己的需求和偏好來擴展網站的功能和能力。這些應用程式包括各種各樣的工具，例如社交媒體分享、聊天機器人、網站分析、SEO 工具、電子商務等等。Cloudflare Apps 中的應用程式都經過了嚴格的安全測試，可以保證它們是安全、可靠的。</p>
+<p>Cloudflare Apps 可以與 Cloudflare 的其他產品和服務整合，例如 CDN、負載平衡、DNS、安全等產品，以實現更強大的功能和更全面的解決方案。這些整合可以讓應用程式更加有效地工作，並且不會影響網站的速度和性能。</p>
+<h3 id="cloudflare-apps-應用商店"><a class="header" href="#cloudflare-apps-應用商店">Cloudflare Apps 應用商店</a></h3>
+<p>可以到 <a href="https://cloudflareapps.com/apps/">Cloudflare Apps 應用商店網站</a>看看別人上架的應用程式，Cloudflare Apps 不再接受建立新的應用程式，看來是正在改版。</p>
+<p><img src="./images/day-15/image-02.png" alt="Day 15 圖 2" /></p>
+<p>在 Cloudflare 後台可以直接選擇要安裝的應用程式。</p>
+<p><img src="./images/day-15/image-03.png" alt="Day 15 圖 3" /></p>
+<h3 id="常用的應用"><a class="header" href="#常用的應用">常用的應用</a></h3>
+<p>Back To Top Button 可以在每個網站的右下角新增一個回到最上面的按鈕。</p>
+<p><img src="./images/day-15/image-04.png" alt="Day 15 圖 4" /></p>
+<p>Add HTML 可以在所有網站中插入 HTML 語法，也可以插入 Javascript，就可以做到每一頁都執行同一段語法，這個滿好用的。</p>
+<p><img src="./images/day-15/image-05.png" alt="Day 15 圖 5" /></p>
+<h3 id="預覽功能"><a class="header" href="#預覽功能">預覽功能</a></h3>
+<p>可以呈現預覽的效果，確認沒問題後再安裝。</p>
+<p><img src="./images/day-15/image-06.png" alt="Day 15 圖 6" /></p>
+<h3 id="結語-14"><a class="header" href="#結語-14">結語</a></h3>
+<p>Cloudflare Apps 是一個強大的應用商店，可以為網站新增各種各樣的功能和工具，從而擴展網站的功能和能力，提高網站的性能、安全性、SEO、行銷和使用者體驗等方面。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-15-zaraz-62c02f6a0254"><strong>[Day16] Zaraz — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day16-zaraz--30-天入門-cloudflare"><a class="header" href="#day16-zaraz--30-天入門-cloudflare">[Day16] Zaraz — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-16/image-01.png" alt="Day 16 圖 1" /></p>
+<p>Zaraz 可以在雲端載入第三方工具，不用瀏覽器、並且能提升速度、安全性和隱私權。在不改變程式碼的情況下，能輕鬆載入分析工具、廣告像素、小工具和其他第三方工具。Cloudflare Zaraz 可以支援許多常見的第三方工具，包括 Google Analytics、Facebook Pixel 等等，似於 Apps 的功能，與Apps 不同在於，Zaraz 大部分都是分析用的工具。</p>
+<h3 id="安裝"><a class="header" href="#安裝">安裝</a></h3>
+<p>到 Cloudflare 後台 Zaraz 中可以安裝 Zaraz 工具，過往在網站中安裝 GA，需要每個網站個別設定，在 Zaraz 中就可以統一安裝。</p>
+<p><img src="./images/day-16/image-02.png" alt="Day 16 圖 2" /></p>
+<h3 id="推薦的工具"><a class="header" href="#推薦的工具">推薦的工具</a></h3>
+<p>我是滿常使用 Custom HTML 這工具，與<a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-15-apps-6bb872866089">上一篇 Apps</a> 中的工具類似，可以新增自訂義的 HTLM、JS 到網頁中。</p>
+<p><img src="./images/day-16/image-03.png" alt="Day 16 圖 3" /></p>
+<h3 id="被-adblock-封鎖"><a class="header" href="#被-adblock-封鎖">被 Adblock 封鎖</a></h3>
+<p>Cloudflare Apps、Zaraz 都是前端外掛工具，常常被 Adblock 的規則給阻擋，這時候在 Zaraz 中可以修改設定來繞過檢查機制，通常 Adblock 是檢查 JS 的路徑，剛好 Zaraz 可以自定義路徑。</p>
+<p><img src="./images/day-16/image-04.png" alt="Day 16 圖 4" /></p>
+<p>像是 <a href="https://github.com/easylist/easylist/tree/master/easyprivacy">easyprivacy</a> 就有針對 Cloudflare Apps、Zaraz 進行阻擋。</p>
+<p><img src="./images/day-16/image-05.png" alt="Day 16 圖 5" /></p>
+<h3 id="結語-15"><a class="header" href="#結語-15">結語</a></h3>
+<p>透過 Apps、Zaraz 等工具，我們可以修改我們網站前端的程式，為每個網站都加上特定的語法，是個非常好用的功能。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-17-log-23f07d66480c"><strong>[Day17] Log — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day17-log--30-天入門-cloudflare"><a class="header" href="#day17-log--30-天入門-cloudflare">[Day17] Log — 30 天入門 Cloudflare</a></h1>
+<p>我們可以在 Cloudflare 後台查看各種 Log 與圖表，今天來介紹一下，有哪些功能可以使用，目前這些 Log 功能都需要 Pro 以上授權才能使用。</p>
+<h3 id="一網路安全事件紀錄"><a class="header" href="#一網路安全事件紀錄">一、網路安全事件紀錄</a></h3>
+<p><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-10-waf-a917272cbb55">前幾篇</a>有講到 WAF 的功能，在付費功能中，我們可以將所有流量進行紀錄，就可以在 Cloudflare Dashboard 查看紀錄。</p>
+<p>我們到「網路安全」的「WAF」，新增一筆防火牆規則，選擇所有 HTTPS 的輸入，並記錄下來。</p>
+<p>再來到「網路安全」的「事件」，就可以查看網路流量的 Log，介面如下，可以看到時間軸的圖表、來源資料整理、每個紀錄的細節。</p>
+<h3 id="二即時紀錄"><a class="header" href="#二即時紀錄">二、即時紀錄</a></h3>
+<p>在「分析與紀錄」中的「即時紀錄」點擊開始串流，就可以查看目前的即時資訊，即時紀錄不會被儲存下來，網頁重新整理後就會不見。</p>
+<h3 id="三log-push"><a class="header" href="#三log-push">三、Log Push</a></h3>
+<p>Log Push 可將網站的日誌數據推送到第三方存儲和分析工具中。它可以幫助您更好地瞭解您的網站訪問者和網站流量，從而幫助您做出更好的決策和優化網站性能。</p>
+<p>選擇新增 Logpush 後，可以選擇要送出 log 的種類，包含 Cloudflare 的操作紀錄。</p>
+<p>再來選擇要送出的欄位。</p>
+<p>下一步選擇目的地，可以與各種存儲和分析工具整合，例如 AWS S3、Google Cloud Storage、Splunk 和 Sumo Logic 等。這使您能夠使用自己的分析工具和過程來進行數據分析，而不是使用 Cloudflare 的內置分析功能。</p>
+<h3 id="四log-pull"><a class="header" href="#四log-pull">四、Log Pull</a></h3>
+<p>如果你的環境不適合使用 Log Push，可以考慮使用 Log Pull，需要自行撰寫程式並呼叫 Cloudflare API 讀取 Log，更多資料參考<a href="https://developers.cloudflare.com/logs/logpull/">官方文件</a>。</p>
+<h3 id="結語-16"><a class="header" href="#結語-16">結語</a></h3>
+<p>Cloudflare 提供多種收集 Log 方式提供管理員更好的分析與紀錄問題。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-18-%E9%9B%BB%E5%AD%90%E9%83%B5%E4%BB%B6-cb4353babfd8"><strong>[Day18] 電子郵件 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day18-電子郵件--30-天入門-cloudflare"><a class="header" href="#day18-電子郵件--30-天入門-cloudflare">[Day18] 電子郵件 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-18/image-01.png" alt="Day 18 圖 1" /></p>
+<p>Cloudflare 有提供電子郵件相關功能，但可能跟你想像的不太一樣，由於 Cloudflare 上並沒有使用者 Email 管理與儲存空間，Cloudflare 僅提供電子郵件路由，幫你轉信到你的信箱。另外還有 DMARC 管理的功能，本篇會來介紹一下。</p>
+<h3 id="電子郵件路由"><a class="header" href="#電子郵件路由">電子郵件路由</a></h3>
+<p>Cloudflare 電子郵件路由是 Cloudflare 提供的一項服務，可以通過組態電子郵件 DNS 記錄，將您的電子郵件流量路由到由您選擇的第三方電子郵件提供商。它有 Cloudflare 的優點，如高速網路，內容傳遞網路 (CDN)，防止阻斷服務攻擊 (DDoS)，以及可靠的安全性，來保護您的電子郵件。</p>
+<p>使用 Cloudflare 電子郵件路由需要新增 DNS 記錄，其中包括 MX 紀錄，以便將電子郵件流量路由到選擇的電子郵件提供商。</p>
+<p>雖然使用 Cloudflare 電子郵件路由可以提高電子郵件的安全性和可靠性，但它並不能完全取代傳統的電子郵件服務提供商。它僅用於路由電子郵件流量，而您仍然需要使用電子郵件提供商來管理您的電子郵件帳戶和電子郵件內容。</p>
+<p>在「電子郵件」中選擇「電子郵件路由」就能夠設定轉信的目標。</p>
+<p><img src="./images/day-18/image-02.png" alt="Day 18 圖 2" /></p>
+<p>如果想要使用電子郵件路由的 Email 寄信，可以參考我之前文章：<a href="https://chouhsiang.medium.com/%E6%95%99%E4%BD%A0%E7%94%A8cloudflare%E9%9B%BB%E5%AD%90%E9%83%B5%E4%BB%B6%E8%B7%AF%E7%94%B1-c076b7f2157a">以 Gmail、Outlook.com 來收發 Cloudflare 電子郵件路由的信件</a>。</p>
+<h3 id="dmarc-管理"><a class="header" href="#dmarc-管理">DMARC 管理</a></h3>
+<p>為了提升 Email 安全性，管理員都會設定好 DKIM、SPF、DMARC，這三個防護都是透過 DNS 來設定。DMARC 用途在於當有人偽造你寄信時候，會通知系統管理員，但系統管理員並不一定會認真的看並分析這些信件，就可以透過「電子郵件」的「DMARC 管理」來檢視狀況。</p>
+<p><img src="./images/day-18/image-03.png" alt="Day 18 圖 3" /></p>
+<h3 id="結語-17"><a class="header" href="#結語-17">結語</a></h3>
+<p>Cloudflare 免費的電子郵件工具還是滿好用的，提供了路由與 DMARC 管理的功能。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-19-area-1-4123523b6273"><strong>[Day19] Area 1 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day19-area-130-天入門-cloudflare"><a class="header" href="#day19-area-130-天入門-cloudflare">[Day19] Area 1–30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-19/image-01.png" alt="Day 19 圖 1" /></p>
+<p><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-18-%E9%9B%BB%E5%AD%90%E9%83%B5%E4%BB%B6-cb4353babfd8">上一篇</a>我們講到 Cloudflare 電子郵件相關的功能，本篇將說明 Cloudflare 中電子郵件防護的服務 Area 1，Area 1 是需要額外購買的服務。</p>
+<p>Cloudflare Area 1 能夠保護使用者收件匣的安全、採行主動式安全狀態，並節省電子郵件安全作業的時間，透過在攻擊週期的最初階段阻止網路釣魚，全面抵禦複雜的威脅。</p>
+<p>Area 1 除了整合自建的電子郵件伺服器外，也支援整合 Gmail、M365 等商用軟體。目前市面上電子郵件防護軟體，主要是有下兩種方式進行防護，這邊來說明一下。</p>
+<h3 id="mx-式防護"><a class="header" href="#mx-式防護">MX 式防護</a></h3>
+<p>我們可以將 Area 1 架設於原本的 MX 伺服器之前，避免郵件伺服器暴露在外，郵件經過掃描後，才會往後傳到收件夾，可以有效的阻擋不安全的郵件，但缺點為需要修改原本的 MX 入口，並調整電子郵件架構，更多資料可以參考<a href="https://developers.cloudflare.com/email-security/deployment/inline/">官方文件</a>。</p>
+<p>其他同樣方式防護產品有：<a href="https://www.openfind.com.tw/taiwan/mailgates.html">Openfind MailGates</a>、<a href="https://www.trendmicro.com/zh_tw/business/products/user-protection/sps/email-and-collaboration/email-inspector.html">趨勢 DDEI</a>、<a href="https://www.cellopoint.com/solutions-phishing?lang=zh">Cellopoint</a> 等產品。</p>
+<p><img src="./images/day-19/image-02.png" alt="Day 19 圖 2" /></p>
+<p>擷取自 <a href="https://developers.cloudflare.com/email-security/deployment/inline/">https://developers.cloudflare.com/email-security/deployment/inline/</a></p>
+<h3 id="api-式防護"><a class="header" href="#api-式防護">API 式防護</a></h3>
+<p>API 式的防護主要是針對市售產品如 Gmail、M365 等，不需要修改原先 MX 紀錄，透過 API 方式將郵件進行掃描，缺點由於信件會先進入收件夾，才進行掃描，可能會有時間差在未掃描之前就點入郵件。更多資料可以參考<a href="https://developers.cloudflare.com/email-security/deployment/api/">官方文件。</a></p>
+<p>其他同樣方式防護產品有：<a href="https://www.trendmicro.com/zh_hk/business/products/user-protection/sps/email-and-collaboration/cloud-app-security.html">趨勢 Cloud App Security</a>、<a href="https://www.cellopoint.com/microsoft-office-365?lang=zh">Cellopoint</a> 等產品。</p>
+<p><img src="./images/day-19/image-03.png" alt="Day 19 圖 3" /></p>
+<p>擷取自 <a href="https://developers.cloudflare.com/email-security/deployment/api/">https://developers.cloudflare.com/email-security/deployment/api/</a></p>
+<h3 id="結語-18"><a class="header" href="#結語-18">結語</a></h3>
+<p>筆者本身是沒用過 Area 1，只用過 MailGates 與 DDEI，相關防護功能基本上應該是差不多，對 Area 1 有興趣可以試試看。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-20-web3-b87dc17e18c8"><strong>[Day20] Web3 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day20-web3--30-天入門-cloudflare"><a class="header" href="#day20-web3--30-天入門-cloudflare">[Day20] Web3 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-20/image-01.png" alt="Day 20 圖 1" /></p>
+<p>Cloudflare Web3 是 Cloudflare 推出的一項功能，旨在為使用區塊鏈技術的應用程序提供更好的安全性和可靠性。該功能為開發人員提供了一個基於 Web3 的開發平台，支援 Ethereum 和 IPFS 等區塊鏈網路。</p>
+<p>使用 Cloudflare Web3，開發人員可以使用 Web3 的常用工具來開發和部署區塊鏈應用程序，包括 Solidity 和 Truffle 等開發工具。Cloudflare Web3 還提供了一個去中心化的執行環境，使開發人員可以在無需擔心服務器組態和管理的情況下快速啟動應用程序。</p>
+<p>另外，Cloudflare Web3 還提供了一個基於 IPFS 的去中心化內容傳遞網路，該網路使用 IPFS 技術存儲和傳輸數據，使開發人員可以快速構建基於 IPFS 的應用程序，同時提高了可靠性和安全性。</p>
+<h3 id="cloudflare-ipfs"><a class="header" href="#cloudflare-ipfs">Cloudflare IPFS</a></h3>
+<p>之前我 有寫過一篇<a href="https://chouhsiang.medium.com/%E5%B0%87%E9%9D%9C%E6%85%8B%E7%B6%B2%E7%AB%99%E9%83%A8%E7%BD%B2%E5%88%B0ipfs%E5%8D%80%E5%A1%8A%E9%8F%88%E4%B8%8A-759a4262a91f">文章</a>介紹 IPFS是什麼，可以先看過後會更好理解，除了免費的 Public Gateway 外，Cloudflare 也提供付費的私有 Gateway。</p>
+<p>目前 Cloudflare 在付費 IPFS 上提供兩個功能 <a href="https://developers.cloudflare.com/web3/ipfs-gateway/concepts/dnslink/">DNSLink gateway</a> 與 <a href="https://developers.cloudflare.com/web3/ipfs-gateway/concepts/universal-gateway/">Universal Path gateway</a>，前者用於將已經上傳到 IPFS 的檔案掛載到網域上，後者為架設一個公用的 gateway，可用於任何網域上。</p>
+<p>由於目前 Cloudflare 沒有提供上傳檔案到 IPFS 的功能，他只能從其他節點拉取檔案，因此當我們需要部署網站到 IPFS 的時候需要自行架設 IPFS 節點，或是另外找平台上傳，如 <a href="https://www.pinata.cloud/">Pinata</a>。希望 Cloudflare 未來趕緊推出上傳用的節點。</p>
+<p><img src="./images/day-20/image-02.png" alt="Day 20 圖 2" /></p>
+<h3 id="dnslink-gateway"><a class="header" href="#dnslink-gateway">DNSLink Gateway</a></h3>
+<p>現在展示如何將上傳到 IPFS 檔案部署到我自己的網域，先到 Cloudflare Dashboard 選擇「Web3」選擇「建立閘道」。</p>
+<p>在主機名稱輸入目標網域，閘道類型選擇「IPFS DNSLink」，DNSLink 目標可以輸入 IPFS 的 CID 或 IPNS，如 /ipns/moda.gov.tw、/ipfs/<code>CID</code>。這樣就完成了，你會發現 Cloudflare 會協助設定好 CNAME 與 TXT 紀錄。</p>
+<p><img src="./images/day-20/image-03.png" alt="Day 20 圖 3" /></p>
+<h3 id="universal-path-gateway"><a class="header" href="#universal-path-gateway">Universal Path Gateway</a></h3>
+<p>Universal Path Gateway 可以建立一個公開用的 IPFS Gateway，允許訪問任何其他 IPFS Domain。先到 Cloudflare Dashboard 選擇「Web3」選擇「建立閘道」。</p>
+<p>在主機名稱輸入目標網域，閘道類型選擇「IPFS 通用路徑」，這樣就完成了。</p>
+<p>以下圖為例，使用gateway.example.com，當其他人要訪問 IPFS 就可以訪問 https://gateway.example.com/ipns/<code>Domain</code> 或是 https://gateway.example.com/ipfs/<code>CID</code>。</p>
+<p><img src="./images/day-20/image-04.png" alt="Day 20 圖 4" /></p>
+<h3 id="自動化更新"><a class="header" href="#自動化更新">自動化更新</a></h3>
+<p>當我們要更新某個 IPFS 網域的內容，需要先將檔案上傳到 IPFS 節點，再來要更新 DNS 紀錄，可以透過 <a href="https://github.com/ipfs-shipyard/ipfs-deploy">ipfs-deploy</a> 的指令，將檔案上傳到 Pinata 等站台，再自動更新 Cloudflare DNS 紀錄。</p>
+<p><img src="./images/day-20/image-05.png" alt="Day 20 圖 5" /></p>
+<h3 id="結語-19"><a class="header" href="#結語-19">結語</a></h3>
+<p>Cloudflare Web3 提供了一個完整的開發平台，使開發人員可以快速建立安全、可靠的區塊鏈應用程序，同時降低了開發和部署的複雜度。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-21-pages-dd72745fc083"><strong>[Day21] Pages — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day21-pages--30-天入門-cloudflare"><a class="header" href="#day21-pages--30-天入門-cloudflare">[Day21] Pages — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-21/image-01.png" alt="Day 21 圖 1" /></p>
+<p>Cloudflare Pages 是一個靜態網站構建和部署平台，允許使用者使用現代框架 (如React、Vue 和 Angular) 或 JAMstack 建立靜態網站，並將其部署到Cloudflare 全球免費 CDN 上，類似於 Github Pages、Gitlab Pages。使用者可以利用 Cloudflare Pages 的功能快速建立和部署網站，而不必擔心網站的可用性和安全性。</p>
+<p>Cloudflare Pages 支援 GitHub、GitLab 版本控制平台，不支援其 Git 服務，使用者可以輕鬆地將代碼庫連接到 Cloudflare Pages 上。此外，Cloudflare Pages 還提供了一個簡單易用的網站構建工具，以便使用者可以使用預設範本或完全自定義網站外觀和功能。</p>
+<h3 id="綁定-git-repo"><a class="header" href="#綁定-git-repo">綁定 Git Repo</a></h3>
+<p>到 Cloudflare Dashboard 帳號下找到 Pages，選擇建立專案，可以選擇上傳靜態 HTML，或是連線至 Git，這邊以 Github 為例。</p>
+<p><img src="./images/day-21/image-02.png" alt="Day 21 圖 2" /></p>
+<p>選擇要連結的 Git Repo。</p>
+<p><img src="./images/day-21/image-03.png" alt="Day 21 圖 3" /></p>
+<p>接著選擇 Git 分支、與前端框架，若是已經編譯後的前端資源框架，可以選擇 None。支援的框架可以參考<a href="https://developers.cloudflare.com/pages/framework-guides/">官方文件</a>，就算不在支援清單中也沒關係，可以自行撰寫編譯腳本，並在組建命令呼叫。</p>
+<p><img src="./images/day-21/image-04.png" alt="Day 21 圖 4" /></p>
+<p>當Pages監測到Git更新後，就會自動到Git下載程式碼進行打包與部署，可以在網頁上查看打包與部署的進度、log。</p>
+<p><img src="./images/day-21/image-05.png" alt="Day 21 圖 5" /></p>
+<p><img src="./images/day-21/image-06.png" alt="Day 21 圖 6" /></p>
+<p>部署完成後，會看到 Pages 給你一個網址，這樣就可以查看網頁了。Cloudflare 提供的網址會是 .pages.dev 結尾，每次部署都會幫你保留下來一個網址可以造訪。</p>
+<p><img src="./images/day-21/image-07.png" alt="Day 21 圖 7" /></p>
+<h3 id="綁定網域"><a class="header" href="#綁定網域">綁定網域</a></h3>
+<p>在 Pages 設定中選擇「自訂網域」就可以綁定網域。</p>
+<p><img src="./images/day-21/image-08.png" alt="Day 21 圖 8" /></p>
+<h3 id="環境變數"><a class="header" href="#環境變數">環境變數</a></h3>
+<p>我們在 Github 或是 Gitlab 編譯的時候，常常會用到環境變數功能，用來儲存設定或機敏資料，在 Pages 設定中也有環境變數可以設定。</p>
+<p><img src="./images/day-21/image-09.png" alt="Day 21 圖 9" /></p>
+<h3 id="cloudflare-pages-build-取代-github-actions"><a class="header" href="#cloudflare-pages-build-取代-github-actions">Cloudflare Pages Build 取代 Github Actions</a></h3>
+<p>過去我們如果要做打包程式，往往會寫在 Github Actions 或是 Gitlab CI 上，但這就受時數所苦，因為 Actions 每個月只有免費 2,000 分鐘，常常不夠用，Pages Build 本身與 Github Actions 相同，也是個 Ubuntu 環境，理論上可以將語法都搬到 Pages Build 上執行。</p>
+<p>Pages 有個缺點是沒有排程觸發，我目前想到的解決辦法是用 Github Actions 排程 git push 一個空 summit，讓 Pages 可以觸發部署。</p>
+<p>可以參考以下Actions語法:</p>
+<p>name: update</p>
+<p>on:</p>
+<p>push:</p>
+<p>branches: ["main"]</p>
+<p>pull_request:</p>
+<p>branches: ["main"]</p>
+<p>schedule:</p>
+<ul>
+<li>cron: "*/60 * * * *"</li>
+</ul>
+<p>workflow_dispatch:</p>
+<p>jobs:</p>
+<p>update:</p>
+<p>runs-on: ubuntu-latest</p>
+<p>steps:</p>
+<ul>
+<li>uses: actions/checkout@v3</li>
+</ul>
+<p>with:</p>
+<p>token: ${{ secrets.GITHUB_TOKEN }}</p>
+<ul>
+<li>name: Push commit</li>
+</ul>
+<p>run: |</p>
+<p>set -xe</p>
+<p>date &gt; .github/update</p>
+<p>git config user.name "github-actions[bot]"</p>
+<p>git config user.email "github-actions[bot]@users.noreply.github.com"</p>
+<p>git add . &amp;&amp; git commit -m "Crontab" &amp;&amp; git push</p>
+<h3 id="結語-20"><a class="header" href="#結語-20">結語</a></h3>
+<p>總的來說，Cloudflare Pages 是一個強大的靜態網站構建和部署平台，提供了簡單易用的工具和功能，以幫助使用者快速建立和部署高性能、安全的網站，將網站靜態化也能降低後端伺服器的壓力，打造更高可用的架構。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-21-web-analytics-1a5a2631f2b"><strong>[Day22] Web Analytics — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day22-web-analytics--30-天入門-cloudflare"><a class="header" href="#day22-web-analytics--30-天入門-cloudflare">[Day22] Web Analytics — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-22/image-01.png" alt="Day 22 圖 1" /></p>
+<p>Cloudflare Web Analytics 是 Cloudflare 所提供的一項網站流量統計分析工具，透過這個工具，網站擁有者可以追蹤網站的訪問量、來源、使用者行為等資訊，以協助他們更好地瞭解網站使用者的需求和行為，並做出相應的優化和改善。Web Analytics 功能類似於坊間常用的 Google Analytics，如果要在所有網站部署 GA 可以參考 <a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-15-zaraz-62c02f6a0254">Zaraz 這篇</a>。</p>
+<p>與其他網站分析工具不同的是，Cloudflare Web Analytics 是基於 Cloudflare 的全球分佈式網路來統計分析數據，不僅可以提供即時的數據分析，同時也能夠確保數據的準確性和可靠性。</p>
+<p>Cloudflare Web Analytics 支援多種不同的分析報告，例如：</p>
+<ol>
+<li><strong>訪問量報告</strong>：顯示網站的訪問量、瀏覽量、網頁停留時間等訪問相關的數據。</li>
+<li><strong>來源報告</strong>：顯示網站的訪問者來源，例如搜尋引擎、社交媒體、廣告等。</li>
+<li><strong>使用者行為報告</strong>：顯示網站訪問者的行為，例如瀏覽器型號、設備解析度、操作系統等。</li>
+<li><strong>地理位置報告</strong>：顯示網站訪問者的地理位置分佈情況。</li>
+<li><strong>網頁性能報告</strong>：顯示網站的網頁加載速度、請求量、頁面大小等性能相關的數據。</li>
+</ol>
+<p>除了以上報告外，Cloudflare Web Analytics 還支援自定義報告，使用者可以根據自己的需求創建和設置報告。此外，Cloudflare Web Analytics 還支援數據可視化展示，通過圖表、表格等形式將數據直觀地呈現出來，方便使用者進行數據分析和決策。</p>
+<h3 id="設定-3"><a class="header" href="#設定-3">設定</a></h3>
+<p>在「分析與紀錄」中選擇「Web Analytics」，右上角可以選擇新增網站。</p>
+<p><img src="./images/day-22/image-02.png" alt="Day 22 圖 2" /></p>
+<p>可以觀察到網站的流量圖表。</p>
+<p><img src="./images/day-22/image-03.png" alt="Day 22 圖 3" /></p>
+<p>下面還會有國家、路徑、裝置、來源等分析可以看。</p>
+<p><img src="./images/day-22/image-04.png" alt="Day 22 圖 4" /></p>
+<h3 id="結語-21"><a class="header" href="#結語-21">結語</a></h3>
+<p>Cloudflare Web Analytics 是一個功能強大、易於使用的網站分析工具，能夠幫助網站擁有者深入瞭解其網站使用者的需求和行為，以提高網站的訪問量和用戶體驗。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-23-workers-eb12106265c9"><strong>[Day23] Workers — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day23-workers--30-天入門-cloudflare"><a class="header" href="#day23-workers--30-天入門-cloudflare">[Day23] Workers — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-23/image-01.png" alt="Day 23 圖 1" /></p>
+<p>Cloudflare Workers 是一個 serverless 運算平台，能讓開發人員使用 V8 引擎的 JavaScript 來撰寫和部署網站的腳本，並且能夠在 Cloudflare 網路中執行這些腳本。</p>
+<p>Workers 具有以下功能：</p>
+<ol>
+<li>無伺服器運算：使用 Workers 可以省去搭建伺服器的複雜性，並且僅在需要時使用運算資源，有效地降低了成本。</li>
+<li>全球節點：Cloudflare 在全球設有超過 200 個節點，能夠為使用者提供快速的全球網路連線。</li>
+<li>簡單易用：Workers 非常容易上手，並且具有豐富的 API 和工具，讓開發人員能夠更加輕鬆地編寫腳本。</li>
+<li>安全可靠：Workers 執行於 Cloudflare 的安全環境中，提供強大的安全性能和 DDoS 防護，確保您的應用程式在網路上安全可靠。</li>
+</ol>
+<p>使用 Workers 可以幫助開發人員實現很多功能，例如：</p>
+<ol>
+<li><strong>CDN 邊緣緩存</strong>：使用 Workers 可以自定義網頁緩存規則，以加速網站的載入速度。</li>
+<li><strong>API 閘道器</strong>：使用 Workers 可以輕鬆實現 API 網關和轉換器，以提高 API 的效率和安全性。</li>
+<li><strong>網路安全</strong>：使用 Workers 可以實現自定義的安全策略，包括濾波、黑名單、IP 防火牆等，以保護您的應用程序免受攻擊。</li>
+<li><strong>動態內容</strong>：使用 Workers 可以動態地生成網頁內容，實現更加靈活的內容交付方式。</li>
+</ol>
+<h3 id="workers-playground"><a class="header" href="#workers-playground">Workers Playground</a></h3>
+<p>Cloudflare 提供 <a href="https://cloudflareworkers.com/?_ga=2.113416773.375518394.1682868071-1311208282.1674225029#36ebe026bf3510a2e5acace89c09829f:about:blank">Workers Playground</a> 可以在線上練習與嘗試 Workers，如這是一個小練習，使用者瀏覽網站的時候都會回傳 Hello World。</p>
+<p><img src="./images/day-23/image-02.png" alt="Day 23 圖 2" /></p>
+<h3 id="語法範例"><a class="header" href="#語法範例">語法範例</a></h3>
+<p><a href="https://developers.cloudflare.com/workers/examples/">Cloudflare Workers 文件</a>提供大量的範例，讓我們可以學習如何撰寫 Cloudflare 語法，並可以看看範例可以做到哪些功能，比方說可以用來做反向代理、回傳 JSON、自動跳轉、身份驗證等功能。</p>
+<p><img src="./images/day-23/image-03.png" alt="Day 23 圖 3" /></p>
+<h3 id="workers-設定"><a class="header" href="#workers-設定">Workers 設定</a></h3>
+<p>我們到 Cloudflare 後台選擇「Workers」中「建立服務」。</p>
+<p><img src="./images/day-23/image-04.png" alt="Day 23 圖 4" /></p>
+<p>選擇一個服務類型，隨便選一個，因為之後可以再改程式碼就好，這裡只是給一個初始範例。</p>
+<p><img src="./images/day-23/image-05.png" alt="Day 23 圖 5" /></p>
+<p>跟 Cloudflare Pages 一樣，Cloudflare 會提供服務一個網誌 .workers.dev 結尾，我們點選右上角「快速編輯」。</p>
+<p><img src="./images/day-23/image-06.png" alt="Day 23 圖 6" /></p>
+<p>接下來就可以撰寫程式碼，並進行線上測試。</p>
+<p><img src="./images/day-23/image-07.png" alt="Day 23 圖 7" /></p>
+<h3 id="觸發程序"><a class="header" href="#觸發程序">觸發程序</a></h3>
+<p>撰寫完成程式碼後，就可以用 Workers 提供的網址進行測試。我們到觸發條件可以自訂網域與設定路由，兩者差異在自訂網域是整個 Domain 綁到 Workers 上；路由則是該網域原本已經有網頁服務，將特定路徑的路由改到 Workers 上。</p>
+<p><img src="./images/day-23/image-08.png" alt="Day 23 圖 8" /></p>
+<p>另外也可以撰寫 Cron 定時觸發與 Email 觸發等功能。</p>
+<p><img src="./images/day-23/image-09.png" alt="Day 23 圖 9" /></p>
+<p>與 Cloudflare Pages 相同可以自訂義變數。</p>
+<p><img src="./images/day-23/image-10.png" alt="Day 23 圖 10" /></p>
+<h3 id="kv"><a class="header" href="#kv">KV</a></h3>
+<p>Cloudflare Workers KV 是 Cloudflare Workers 所提供的一項服務，讓使用者可以透過這個 Key-Value 存儲系統來儲存和讀取資料，並且支援標準的 GET, PUT, LIST 和 DELETE 操作。</p>
+<p>這個服務的優勢在於它能夠快速地讀寫和儲存大量資料。使用者可以透過 Cloudflare Workers KV API 來進行操作，並且可以與 Cloudflare Workers 一起使用，使得開發者可以建立出高效能且即時的網站。</p>
+<p><img src="./images/day-23/image-11.png" alt="Day 23 圖 11" /></p>
+<h3 id="d1"><a class="header" href="#d1">D1</a></h3>
+<p>Cloudflare Workers D 是基於 SQLite 的關聯式資料庫。通過導入數據或定義表並在 Worker 中或通過我們的 API 編寫查詢，只需幾個快速步驟即可創建整個資料庫。D1 目前在 Open Alpha 中，不建議用於生產資料和流量。</p>
+<p><img src="./images/day-23/image-12.png" alt="Day 23 圖 12" /></p>
+<h3 id="結語-22"><a class="header" href="#結語-22">結語</a></h3>
+<p>Cloudflare Workers 是一個強大而靈活的運算平台，能夠幫助開發人員實現很多功能，可以結合 KV、D1 進行開發，並且提供了快速、安全、簡單易用的開發體驗，是一個值得開發人員學習和使用的工具。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-24-r2-stream-images-36701c3e7f81"><strong>[Day24] R2, Stream, Images — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day24-r2-stream-images--30-天入門-cloudflare"><a class="header" href="#day24-r2-stream-images--30-天入門-cloudflare">[Day24] R2, Stream, Images — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-24/image-01.png" alt="Day 24 圖 1" /></p>
+<p>Cloudflare 提供一系列檔案託管服務，如果不想用三大雲的檔案系統，也可以考慮 Cloudflare，包含與 S3 相容的 R2、影片串流的 Stream、圖床的Images。由於這些功能我也沒在 Cloudflare 用過 😀，只能節錄官網資訊跟大家介紹一下。</p>
+<h3 id="cloudflare-r2"><a class="header" href="#cloudflare-r2">Cloudflare R2</a></h3>
+<p>R2 是個零輸出費用的物件儲存空間，可讓您透過與 S3 相容的物件儲存空間，建立心目中的多雲端架構。根據官網說明他有以下特性：全球物件儲存空間、與 Cloudflare Workers 整合實現動態功能、透過我們與 S3 相容的 API 避免廠商鎖定、透過現有雲端儲存提供者輕鬆遷移。</p>
+<p><img src="./images/day-24/image-02.png" alt="Day 24 圖 2" /></p>
+<h3 id="cloudflare-stream"><a class="header" href="#cloudflare-stream">Cloudflare Stream</a></h3>
+<p>Cloudflare Stream 無伺服器即時串流和隨需影片串流，上傳、儲存、編碼及傳遞<strong>即時和點播視訊</strong>，全都使用一個 API。</p>
+<p><img src="./images/day-24/image-03.png" alt="Day 24 圖 3" /></p>
+<h3 id="cloudflare-images"><a class="header" href="#cloudflare-images">Cloudflare Images</a></h3>
+<p>Cloudflare Images 提供簡單直接的端到端解決方案，用於經濟高效地構建和維護您的影像基礎結構。使用單一產品對影像進行大規模存儲、大小調整和優化。</p>
+<p><img src="./images/day-24/image-04.png" alt="Day 24 圖 4" /></p>
+<h3 id="結語-23"><a class="header" href="#結語-23">結語</a></h3>
+<p>透過結合 Cloudflare CDN 網路，將檔案部署在邊緣節點上，可以有效提升使用者體驗，我是沒相關需求用不到，有用過的人歡迎分享一下！</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-25-zero-trust-d28fa1b46a42"><strong>[Day25] Zero Trust — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day25-zero-trust--30-天入門-cloudflare"><a class="header" href="#day25-zero-trust--30-天入門-cloudflare">[Day25] Zero Trust — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-25/image-01.png" alt="Day 25 圖 1" /></p>
+<p>根據<a href="https://www.nics.nat.gov.tw/ZeroTrustMain?lang=zh">資安院說明</a>，零信任網路 (Zero Trust Network, 簡稱 ZTN) 主要目的是解決現今網路環境複雜，造成信任邊界不明之資安窘境，期望透過對任何資料存取皆永不信任且必須驗證的原則，達成不論在何時何地存取資料皆保證一致安全性之相關技術。</p>
+<p>目前數位發展部也正在力推政府單位導入零信任，數位部導入的零信任就是Cloudflare Zero Trust。零信任架構包含身份鑑別、設備鑑別、信任推斷，來加強驗證與資安。</p>
+<p><img src="./images/day-25/image-02.jpg" alt="Day 25 圖 2" /></p>
+<p>擷取自 <a href="https://www.ithome.com.tw/news/155119">https://www.ithome.com.tw/news/155119</a></p>
+<p>Cloudflare Zero Trust 是一種網路安全模型，強調只信任已驗證的使用者和設備。傳統的網路安全模型假定所有內部使用者都是可信的，而外部使用者是不可信的。這種假設在現代網路環境下已經不再適用，因為許多公司不僅僅是在自己的網路上工作，還有遠程工作和雲端應用。</p>
+<p>Cloudflare Zero Trust 提供了一個簡單的解決方案，將所有設備和使用者的身份驗證和訪問控制集中管理。它使用適應性風險評估來驗證設備和使用者的身份，並將訪問控制部署在分佈式邊緣網路上。這樣可以確保訪問者只能訪問他們應該訪問的資源，並且在發生任何風險事件時可以及時應對。</p>
+<p><img src="./images/day-25/image-03.png" alt="Day 25 圖 3" /></p>
+<p>Cloudflare Zero Trust 架構圖，擷取自 <a href="https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-apps/">https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-apps/</a></p>
+<h3 id="介面"><a class="header" href="#介面">介面</a></h3>
+<p>在 Cloudflare 後台點選「Zero Trust」，初次建立會需要建立組織，就會進入儀表板。Zero Trust 計價方式是以驗證後的帳號數量計價，免費方案提供 50 人的額度。</p>
+<p><img src="./images/day-25/image-04.png" alt="Day 25 圖 4" /></p>
+<h3 id="功能"><a class="header" href="#功能">功能</a></h3>
+<p>Cloudflare Zero Trust 下有很多小功能組合而成，後續文章會進一步說明：</p>
+<ul>
+<li><strong>Access</strong>：將一個安全的登錄入口點新增到網路應用程序之前，並要求使用者驗證身份，根據該身份來限制對該應用程序的訪問權限。使用者可以使用任何支援 SAML 或 OAuth 2.0 的身份驗證提供者，如 G Suite、Microsoft Azure AD、Okta 等，進行身份驗證。</li>
+<li><strong>Tunnel</strong>：一種安全的連線方式，可以讓您安全地將本地應用程式和服務部署在 Cloudflare 全球節點上，使其可以公開訪問。可以避免將應用程式和服務直接公開到公共網際網路上，這樣可以更好地保護您的資源免於被攻擊和滲透。</li>
+<li><strong>Gateway</strong>：可以保護企業的網路免受網路攻擊、威脅和惡意軟件的傷害。可以防止惡意軟體和病毒，還可以控制和監控員工在工作時的網路活動。</li>
+<li><strong>WARP</strong>：是一款虛擬私人網路 (VPN) 應用程式，可讓用戶安全地使用公共 Wi-Fi 或在不受信任的網絡上瀏覽網頁，並提供更快的網際網路連接。也可用於讓 Gateway 監控管理使用者存取網路的行為。</li>
+</ul>
+<p>以上幾種防護是可以分開使用的，並不一定 Access、Gateway、Tunnel 都要用到，可以依使用情形使用。架構與關係大概如下：</p>
+<p><img src="./images/day-25/image-05.png" alt="Day 25 圖 5" /></p>
+<h3 id="結語-24"><a class="header" href="#結語-24">結語</a></h3>
+<p>Cloudflare Zero Trust 是個極有彈性的架構，可以快速的將現有專案納入零信任架構。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-26-access-a3b162d5436a"><strong>[Day26] Access — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day26-access--30-天入門-cloudflare"><a class="header" href="#day26-access--30-天入門-cloudflare">[Day26] Access — 30 天入門 Cloudflare</a></h1>
+<p>Cloudflare Access 是一項基於 Zero Trust 安全模型的身份驗證和授權服務，可保護企業應用程序和資源，並且僅限經過驗證和授權的使用者才能造訪。透過 Cloudflare Access，企業可以簡化其內部和外部應用程式的安全性管理，並為其使用者提供統一的登錄體驗。</p>
+<p>Cloudflare Access 的主要功能包括：單點登錄 (SSO)、訪問控制、網路隔離和行為分析。這些功能可確保只有經過身份驗證和授權的使用者才能造訪企業應用程序和資源，同時也可保護企業免受內部和外部的安全威脅。</p>
+<p>Cloudflare Access 支援多種身份驗證和授權方式，包括 Azure AD、Facebook、Github、SAML 和 Google 身份驗證等。透過這些驗證和授權方式，企業可以控制使用者對其應用程序和資源的訪問權限，從而更好地保護其敏感資料。</p>
+<p>從下圖中我們可以理解到一般服務經過 Cloudflare 與使用 Cloudflare Access 的差別，在使用者造訪網站前，Cloudflare Access 會先要求使用者進行身份驗證。</p>
+<h3 id="驗證設定"><a class="header" href="#驗證設定">驗證設定</a></h3>
+<p>我們會需要先設定 SSO 驗證，到 <a href="https://one.dash.cloudflare.com/">Zero Trust Dashboard</a> 的 Settings，選擇Authentication，再選擇 Add new。預設已經有一個 One-time PIN，他可以用 Email 收信驗證登入。</p>
+<p>新增一個要串接的驗證，如果都不串，也可以只用 One-time PI，點進去後會教你怎麼串接其他驗證。</p>
+<h3 id="新增-access-設定"><a class="header" href="#新增-access-設定">新增 Access 設定</a></h3>
+<p>點選到 Zero Trust Dashboard 中的 Access，選擇 Applications，選擇 Add an application。我們現在要講目前某個已經上線的網域，限制需要驗證 Zero Trust 後才能登入。</p>
+<p>選擇「Self-hosted」。</p>
+<p>輸入要被保護的網域，並選擇下一步。</p>
+<p>接下來決定誰可以登入，Action 選擇 Allow，Include Emails 填入可以造訪的信箱，這樣設定就完成了。</p>
+<p>回到網頁後就會發現，已經被 Zero Trust 擋下來，需要驗證才能登入。如果要使用 Email 驗證，可以在下面輸入信箱並收驗證碼登入。</p>
+<h3 id="結語-25"><a class="header" href="#結語-25">結語</a></h3>
+<p>Cloudflare Access 是一個強大的身份驗證和授權服務，可提供強大的安全性功能，並可以簡化企業的安全性管理，使其可以更好地保護其敏感資料和應用程序。由於 Zero Trust 功能滿多的，之後會再寫其他篇介紹實際應用會遇到的問題。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-27-tunnel-444675c48625"><strong>[Day27] Tunnel — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day27-tunnel--30-天入門-cloudflare"><a class="header" href="#day27-tunnel--30-天入門-cloudflare">[Day27] Tunnel — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-27/image-01.png" alt="Day 27 圖 1" /></p>
+<p>Cloudflare Tunnel 可以將本機連接埠對應到 Cloudflare 的全球網路中，使得外部用戶端可以通過 Cloudflare 網路來造訪本地應用程式。這種方式可以幫助使用者輕鬆地實現安全且可靠的遠程造訪，從而增強使用者的安全性和便利性。</p>
+<p>相較於一般使用 CDN，服務需要有 Static Public IP，使用 Tunnel 只要你的服務可以連線到 Cloudflare Tunnel 伺服器。</p>
+<p>Cloudflare Tunnel 的主要特點包括：</p>
+<ol>
+<li><strong>安全性</strong>：Cloudflare Tunnel 可以使用 HTTPS 來保護流量，確保所有流量都是加密的，從而保護用戶的數據安全。</li>
+<li><strong>可靠性</strong>：Cloudflare Tunnel 使用了 Cloudflare 的全球網路，從而可以保證可靠的連接和高速的傳輸速度。</li>
+<li><strong>易於使用</strong>：Cloudflare Tunnel 提供了一個簡單易用的命令列介面，用戶可以輕鬆地啟動、停止和管理所有的隧道。</li>
+<li><strong>相容性</strong>：Cloudflare Tunnel 支援 Windows、MacOS 和 Linux 等主流操作系統，並且相容大多數的本地應用程序。</li>
+</ol>
+<p>Cloudflare Tunnel 的主要用途是，幫助企業和個人實現安全的遠程造訪，從而可以遠程管理、維護和造訪本地應用程式。例如，開發人員可以通過 Cloudflare Tunnel 來訪問本地的 Web 伺服器，進行開發和調試工作；企業可以使用 Cloudflare Tunnel 來實現遠程訪問內部服務，從而提高工作效率和便利性。</p>
+<p>從下圖中我們可以比較 Tunnel 與一般狀況的差別，我們會需要現在伺服器安裝 <a href="https://github.com/cloudflare/cloudflared">cloudflared</a> 的 Daemon，他會協助與 Cloudflare Tunnel 伺服器建立連線，就可以從外部造訪內部服務，另外也可以整合<a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-26-access-a3b162d5436a">上一篇</a>講到的 Access 身份驗證。</p>
+<p><img src="./images/day-27/image-02.png" alt="Day 27 圖 2" /></p>
+<h3 id="設定-4"><a class="header" href="#設定-4">設定</a></h3>
+<p>Cloudflare Tunnel 的功能類似於 Ngrok，之前我就寫過兩篇教學關於如何設定：</p>
+<ul>
+<li><a href="https://chouhsiang.medium.com/%E6%B2%92%E6%9C%89public-ip%E4%B9%9F%E8%83%BD%E6%9E%B6%E7%AB%99-1-ngrok-133a2cf3c359">沒有Public IP也能架站(1) — ngrok</a></li>
+<li><a href="https://chouhsiang.medium.com/%E6%B2%92%E6%9C%89public-ip%E4%B9%9F%E8%83%BD%E6%9E%B6%E7%AB%99-2-cloudflare-tunnel-197a4b88bd78">沒有Public IP也能架站(2) — Cloudflare Tunnel</a></li>
+</ul>
+<p>點選 Access &gt; Tunnels &gt; Create a tunnel</p>
+<p><img src="./images/day-27/image-03.png" alt="Day 27 圖 3" /></p>
+<p>隨便輸入名字</p>
+<p><img src="./images/day-27/image-04.png" alt="Day 27 圖 4" /></p>
+<p>伺服器先安裝好 cloudflared，將下面指令貼到電腦上，來完成註冊</p>
+<p><img src="./images/day-27/image-05.png" alt="Day 27 圖 5" /></p>
+<p>下一步，輸入目標的網域，Service 設定 http://127.0.0.1，若是內網有其他伺服器，也可以輸入其他內網 IP。</p>
+<p><img src="./images/day-27/image-06.png" alt="Day 27 圖 6" /></p>
+<p>這樣就完成了</p>
+<p><img src="./images/day-27/image-07.png" alt="Day 27 圖 7" /></p>
+<p>如果你的設備註冊過 cloudflared，要重新綁定新的網域，請先輸入<code>sudo cloudflared service uninstall</code>。</p>
+<h3 id="結語-26"><a class="header" href="#結語-26">結語</a></h3>
+<p>Cloudflare Tunnel 是個比 ngrok 更簡單方便，還可以自定義網域，而且沒有 Public IP，也可以減少被攻擊的機會，可以幫助使用者實現安全可靠的遠程造訪，從而增強了使用者的工作效率和便利性，還能夠整合 Cloudflare Access 驗證。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-28-gateway-bbfe1da07d69"><strong>[Day28] Gateway — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day28-gateway--30-天入門-cloudflare"><a class="header" href="#day28-gateway--30-天入門-cloudflare">[Day28] Gateway — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-28/image-01.png" alt="Day 28 圖 1" /></p>
+<p>Cloudflare Gateway 是 Cloudflare 的網路安全解決方案，可以為企業提供全面的網路安全保護。它包含安全的 DNS 服務和可靠的網路防火牆，結合 WARP VPN 能夠阻擋惡意網站、檢測和阻止惡意流量，保護企業不受網路攻擊和數據泄露。</p>
+<p>Gateway 提供了一個簡單易用的管理界面，讓使用者能夠輕鬆地管理其網路安全策略。使用者可以輕鬆設置和配置他們的防火牆，通過日誌分析了解網路流量，並提供對網路訪問的實時控制。</p>
+<p>Gateway 主要能管理的範圍如下：</p>
+<ul>
+<li><strong>DNS</strong>：管理並監控設備使用的 DNS 查詢</li>
+<li><strong>Network</strong>：管理並監控設備的網路流量</li>
+<li><strong>HTTP</strong>：管理並監控設備的 HTTP 流量，若要監控 HTTP 流量需在設備安裝 Cloudflare 憑證</li>
+</ul>
+<p>簡單來說，Gateway 管控原理是，裝置必須先安裝 WARP VPN 軟體，所有網路流量透過 WARP VPN 出去，在 Gateway 就可以管理並監控裝置的網路流量，如下圖所示：</p>
+<p><img src="./images/day-28/image-02.png" alt="Day 28 圖 2" /></p>
+<h3 id="管理員-network-設定"><a class="header" href="#管理員-network-設定">管理員 Network 設定</a></h3>
+<p>在 Cloudflare Zero Trust 後台選擇「Settings」的「Network」，這邊可以設定要監控什麼流量，包含上述的 DNS、Network、HTTP。</p>
+<p><img src="./images/day-28/image-03.png" alt="Day 28 圖 3" /></p>
+<p>下面的防火牆設定可以決定哪些流量要走 VPN，如 TCP、UDP、ICMP。如果要監控設備的 HTTPS 流量就要打開 TLS decryption，但需要另外再次安裝 Cloudflare 憑證。</p>
+<p><img src="./images/day-28/image-04.png" alt="Day 28 圖 4" /></p>
+<h3 id="管理員-warp設定"><a class="header" href="#管理員-warp設定">管理員 WARP設定</a></h3>
+<p>接下來要設定使用者安裝 WARP VPN 後的設定，在 Cloudflare Zero Trust 後台選擇「Settings」的 「WARP Client」，點擊「Device settings」中的「Default」profile。</p>
+<p><img src="./images/day-28/image-05.png" alt="Day 28 圖 5" /></p>
+<p>這邊可以設定 WARP 的相關設定，像是強制連線、自動連線、是否允許使用者關閉等。</p>
+<p><img src="./images/day-28/image-06.png" alt="Day 28 圖 6" /></p>
+<p>下面這邊可以設定 WARP 連線的模式，有三種：</p>
+<ul>
+<li><strong>Gateway with WARP (建議)</strong>：可以管理 DNS、網路、HTTPS</li>
+<li><strong>Gateway with DoH</strong>：只管理 DoH</li>
+<li><strong>Proxy mode</strong>：只有localhost的某個 port 才過閘道</li>
+</ul>
+<p>在 Split Tunnels 設定中，可以決定哪些 IP、Domain 要走 WARP VPN，哪些不用。在 iOS 中使用 domain 設定規則會失效。</p>
+<p><img src="./images/day-28/image-07.png" alt="Day 28 圖 7" /></p>
+<h3 id="使用者設定"><a class="header" href="#使用者設定">使用者設定</a></h3>
+<p>第一步，如果要管理 HTTP 流量，要打開上述的 TLS decryption，並安裝 Cloudflare 憑證，安裝教學參考<a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/user-side-certificates/install-cloudflare-cert/">官方文件</a>。也可以在「Settings」中「Downloads」下載 Cloudflare 憑證。不管理 HTTP 流量，只管理 DNS 跟Network 的話，可略過此步驟。</p>
+<p><img src="./images/day-28/image-08.png" alt="Day 28 圖 8" /></p>
+<p>第二步，從<a href="https://1.1.1.1/">官網</a>下載並安裝 WARP VPN，目前支援 iOS、Android、macOS、Windows、Linux 等主流作業系統。</p>
+<p>第二步，安裝好 WARP 後，到軟體設定中找到「Account」，選擇「Login to Cloudflare Zero Trust」，輸入「組織名稱」。</p>
+<p><img src="./images/day-28/image-09.png" alt="Day 28 圖 9" /></p>
+<p>再來就會跳到驗證。</p>
+<p><img src="./images/day-28/image-10.png" alt="Day 28 圖 10" /></p>
+<p>驗證完成後，開啟連線，網路就會受 Zero Trust 保護了。</p>
+<p><img src="./images/day-28/image-11.png" alt="Day 28 圖 11" /></p>
+<h3 id="gateway-設定"><a class="header" href="#gateway-設定">Gateway 設定</a></h3>
+<p>我們到 Cloudflare Zero Trust 後台，選擇「Gateway」的「Firewall Policies」，這裡可以設定 DNS、Network、HTTP 的管理規則。我們新增一筆設定。</p>
+<p><img src="./images/day-28/image-12.png" alt="Day 28 圖 12" /></p>
+<p>拿禁止某位使用者連線到 1.1.1.1 為例，設定如下，使用者經過 Gateway 就會被擋下，另外還可以加上檢查使用者 OS 版本等設定。</p>
+<p><img src="./images/day-28/image-13.png" alt="Day 28 圖 13" /></p>
+<h3 id="結語-27"><a class="header" href="#結語-27">結語</a></h3>
+<p>Cloudflare Gateway 是一個全面的網路安全解決方案，為企業提供了安全可靠的網路保護，幫助企業保護其網路免受恶意攻擊，保障企業的數據安全。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-28-zero-trust-log-b6d39059a77c"><strong>[Day29] Zero Trust Log — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day29-zero-trust-log--30-天入門-cloudflare"><a class="header" href="#day29-zero-trust-log--30-天入門-cloudflare">[Day29] Zero Trust Log — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-29/image-01.png" alt="Day 29 圖 1" /></p>
+<p>本篇會說明如何查看 Cloudflare Access、Gateway 的 Log 紀錄。</p>
+<h3 id="admin-log"><a class="header" href="#admin-log">Admin Log</a></h3>
+<p>在 Zero Trust 後台選擇「Logs」的「Admin」，可以查看設定檔的變更紀錄。</p>
+<p><img src="./images/day-29/image-02.png" alt="Day 29 圖 2" /></p>
+<h3 id="access-log"><a class="header" href="#access-log">Access Log</a></h3>
+<p>在 Zero Trust 後台選擇「Logs」的「Access」，可以查看 Access 驗證的紀錄，通過或不通過都會顯示。</p>
+<p><img src="./images/day-29/image-03.png" alt="Day 29 圖 3" /></p>
+<h3 id="gateway-log"><a class="header" href="#gateway-log">Gateway Log</a></h3>
+<p>在 Zero Trust 後台選擇「Logs」的「Gateway」，可以查看 DNS、Network、HTTP 等裝置紀錄。</p>
+<p><img src="./images/day-29/image-04.png" alt="Day 29 圖 4" /></p>
+<h3 id="分析"><a class="header" href="#分析">分析</a></h3>
+<p>在 Analytics 還可以分析，哪些網址使用者最常造訪，並幫忙統計起來。</p>
+<p><img src="./images/day-29/image-05.png" alt="Day 29 圖 5" /></p>
+<p><img src="./images/day-29/image-06.png" alt="Day 29 圖 6" /></p>
+<h3 id="結語-28"><a class="header" href="#結語-28">結語</a></h3>
+<p>透過以上 Log 紀錄，Gateway 可以監控並管理使用者的上網行為，Access 可以要求使用者造訪網站時候進行身份驗證。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-30-abc%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7-20d65ed6d154"><strong>[Day30] 安全防護 — 30 天入門 Cloudflare</strong></a></p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="day30-安全防護--30-天入門-cloudflare"><a class="header" href="#day30-安全防護--30-天入門-cloudflare">[Day30] 安全防護 — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-30/image-01.png" alt="Day 30 圖 1" /></p>
+<p>最後一篇來講最重要安全防護的機制，由於 Cloudflare 與我們主機都是走 Internet，可能會導致某些設定被繞過的情況，本篇來說明如何透過調整 Server Side 的設定，提升整體的防護，以防止 CDN 與 Access 被繞過。</p>
+<h3 id="1-防止他人盜取-cloudflare-與原始伺服器間的網路封包"><a class="header" href="#1-防止他人盜取-cloudflare-與原始伺服器間的網路封包">1. 防止他人盜取 Cloudflare 與原始伺服器間的網路封包</a></h3>
+<p>Cloudflare SSL 設定若選擇彈性模式，則會導致 Cloudflare 與原始伺服器間未加密，可能導致網路流量被盜取。</p>
+<p>解決方法為，SSL 設定建議為「完整」或以上，使用更安全的連線。</p>
+<p><img src="./images/day-30/image-02.png" alt="Day 30 圖 2" /></p>
+<h3 id="2-防止他人直接訪問伺服器-ip"><a class="header" href="#2-防止他人直接訪問伺服器-ip">2. 防止他人直接訪問伺服器 IP</a></h3>
+<p>如下圖所示，雖然目標 domain DNS 解析出來會是 Cloudflare IP，無法取得實際的 IP，但若有人知道實際的 IP，就可以訪問伺服器。</p>
+<p>解決方法為，建議在伺服器上增加防火牆規則，只允許 Cloudflare 過來的連線，Cloudflare IP 範圍<a href="https://www.cloudflare.com/zh-tw/ips/">參考官方文件</a>。</p>
+<p><img src="./images/day-30/image-03.png" alt="Day 30 圖 3" /></p>
+<h3 id="3-防止他人將網站綁到自己的網域"><a class="header" href="#3-防止他人將網站綁到自己的網域">3. 防止他人將網站綁到自己的網域</a></h3>
+<p>上一步我們已經限制流量只能從 Cloudflare 過來，但若是有其他 Cloudflare 使用者，將伺服器 IP 綁到他的網域，就可以透過他的網域來瀏覽網站。</p>
+<p>解決方法為，建議在伺服器上增加 http Layer 7 的 Virtual host 檢查，避免其他網域也能造訪服務。</p>
+<p><img src="./images/day-30/image-04.png" alt="Day 30 圖 4" /></p>
+<h3 id="4-使用-tunnel防止他人透過-spectrum-繞過-access"><a class="header" href="#4-使用-tunnel防止他人透過-spectrum-繞過-access">4. 使用 Tunnel，防止他人透過 Spectrum 繞過 Access</a></h3>
+<p><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-11-spectrum-d22e08095ebc">Spectrum</a> 是 Cloudflare 提供的 L4 DDoS 防護服務，可以保護 server port 的網路流量，他也是作為 L4 的反向代理。而我們可以透過 Cloudflare Access 保護我們的服務，但若駭客知道我們伺服器的 IP，可以將 IP 加入 Spectrum，並搭配修改本機 host file，就可以繞過 Cloudflare Access 造訪服務。</p>
+<p>解決方法為，使用 Cloudflare Access 時要搭配 <a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-27-tunnel-444675c48625">Cloudflare Tunnel</a>，避免伺服器有 Public IP。Tunnel 設定可參考<a href="https://chouhsiang.medium.com/%E6%B2%92%E6%9C%89public-ip%E4%B9%9F%E8%83%BD%E6%9E%B6%E7%AB%99-2-cloudflare-tunnel-197a4b88bd78">這篇</a>。</p>
+<p><img src="./images/day-30/image-05.png" alt="Day 30 圖 5" /></p>
+<h3 id="5-使用認證的原點提取防止他人透過-spectrum-繞過-access"><a class="header" href="#5-使用認證的原點提取防止他人透過-spectrum-繞過-access">5. 使用認證的原點提取，防止他人透過 Spectrum 繞過 Access</a></h3>
+<p>同上述攻擊手法，也可以使用 Cloudflare SSL/TLS 中的認證的原點提取，可以避免未驗證的 Client 存取後端伺服器，參考<a href="https://medium.com/@chouhsiang/cloudflare-cdn-access-%E7%B9%9E%E9%81%8E%E8%88%87%E9%98%B2%E8%AD%B7-c6687f850943">前文</a>。</p>
+<h3 id="結語-29"><a class="header" href="#結語-29">結語</a></h3>
+<p>由於 Cloudflare 與伺服器之間是走 Internet，所以可能導致漏洞與攻擊，透過以上幾種做法，可以增加 Cloudflare 與伺服器的安全性。</p>
+<p>感謝你看完本系列文，透過 30 天理解了 Cloudflare 有哪些服務，之後會再推出一系列更進階使用 Cloudflare 的文章。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE HTML>
+<html lang="zh-TW" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Day 21 Pages - 30 天入門 Cloudflare</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">30 天入門 Cloudflare</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="day21-pages--30-天入門-cloudflare"><a class="header" href="#day21-pages--30-天入門-cloudflare">[Day21] Pages — 30 天入門 Cloudflare</a></h1>
+<p><img src="./images/day-21/image-01.png" alt="Day 21 圖 1" /></p>
+<p>Cloudflare Pages 是一個靜態網站構建和部署平台，允許使用者使用現代框架 (如React、Vue 和 Angular) 或 JAMstack 建立靜態網站，並將其部署到Cloudflare 全球免費 CDN 上，類似於 Github Pages、Gitlab Pages。使用者可以利用 Cloudflare Pages 的功能快速建立和部署網站，而不必擔心網站的可用性和安全性。</p>
+<p>Cloudflare Pages 支援 GitHub、GitLab 版本控制平台，不支援其 Git 服務，使用者可以輕鬆地將代碼庫連接到 Cloudflare Pages 上。此外，Cloudflare Pages 還提供了一個簡單易用的網站構建工具，以便使用者可以使用預設範本或完全自定義網站外觀和功能。</p>
+<h3 id="綁定-git-repo"><a class="header" href="#綁定-git-repo">綁定 Git Repo</a></h3>
+<p>到 Cloudflare Dashboard 帳號下找到 Pages，選擇建立專案，可以選擇上傳靜態 HTML，或是連線至 Git，這邊以 Github 為例。</p>
+<p><img src="./images/day-21/image-02.png" alt="Day 21 圖 2" /></p>
+<p>選擇要連結的 Git Repo。</p>
+<p><img src="./images/day-21/image-03.png" alt="Day 21 圖 3" /></p>
+<p>接著選擇 Git 分支、與前端框架，若是已經編譯後的前端資源框架，可以選擇 None。支援的框架可以參考<a href="https://developers.cloudflare.com/pages/framework-guides/">官方文件</a>，就算不在支援清單中也沒關係，可以自行撰寫編譯腳本，並在組建命令呼叫。</p>
+<p><img src="./images/day-21/image-04.png" alt="Day 21 圖 4" /></p>
+<p>當Pages監測到Git更新後，就會自動到Git下載程式碼進行打包與部署，可以在網頁上查看打包與部署的進度、log。</p>
+<p><img src="./images/day-21/image-05.png" alt="Day 21 圖 5" /></p>
+<p><img src="./images/day-21/image-06.png" alt="Day 21 圖 6" /></p>
+<p>部署完成後，會看到 Pages 給你一個網址，這樣就可以查看網頁了。Cloudflare 提供的網址會是 .pages.dev 結尾，每次部署都會幫你保留下來一個網址可以造訪。</p>
+<p><img src="./images/day-21/image-07.png" alt="Day 21 圖 7" /></p>
+<h3 id="綁定網域"><a class="header" href="#綁定網域">綁定網域</a></h3>
+<p>在 Pages 設定中選擇「自訂網域」就可以綁定網域。</p>
+<p><img src="./images/day-21/image-08.png" alt="Day 21 圖 8" /></p>
+<h3 id="環境變數"><a class="header" href="#環境變數">環境變數</a></h3>
+<p>我們在 Github 或是 Gitlab 編譯的時候，常常會用到環境變數功能，用來儲存設定或機敏資料，在 Pages 設定中也有環境變數可以設定。</p>
+<p><img src="./images/day-21/image-09.png" alt="Day 21 圖 9" /></p>
+<h3 id="cloudflare-pages-build-取代-github-actions"><a class="header" href="#cloudflare-pages-build-取代-github-actions">Cloudflare Pages Build 取代 Github Actions</a></h3>
+<p>過去我們如果要做打包程式，往往會寫在 Github Actions 或是 Gitlab CI 上，但這就受時數所苦，因為 Actions 每個月只有免費 2,000 分鐘，常常不夠用，Pages Build 本身與 Github Actions 相同，也是個 Ubuntu 環境，理論上可以將語法都搬到 Pages Build 上執行。</p>
+<p>Pages 有個缺點是沒有排程觸發，我目前想到的解決辦法是用 Github Actions 排程 git push 一個空 summit，讓 Pages 可以觸發部署。</p>
+<p>可以參考以下Actions語法:</p>
+<p>name: update</p>
+<p>on:</p>
+<p>push:</p>
+<p>branches: ["main"]</p>
+<p>pull_request:</p>
+<p>branches: ["main"]</p>
+<p>schedule:</p>
+<ul>
+<li>cron: "*/60 * * * *"</li>
+</ul>
+<p>workflow_dispatch:</p>
+<p>jobs:</p>
+<p>update:</p>
+<p>runs-on: ubuntu-latest</p>
+<p>steps:</p>
+<ul>
+<li>uses: actions/checkout@v3</li>
+</ul>
+<p>with:</p>
+<p>token: ${{ secrets.GITHUB_TOKEN }}</p>
+<ul>
+<li>name: Push commit</li>
+</ul>
+<p>run: |</p>
+<p>set -xe</p>
+<p>date &gt; .github/update</p>
+<p>git config user.name "github-actions[bot]"</p>
+<p>git config user.email "github-actions[bot]@users.noreply.github.com"</p>
+<p>git add . &amp;&amp; git commit -m "Crontab" &amp;&amp; git push</p>
+<h3 id="結語"><a class="header" href="#結語">結語</a></h3>
+<p>總的來說，Cloudflare Pages 是一個強大的靜態網站構建和部署平台，提供了簡單易用的工具和功能，以幫助使用者快速建立和部署高性能、安全的網站，將網站靜態化也能降低後端伺服器的壓力，打造更高可用的架構。</p>
+<p><strong>▶ 閱讀更多本系列文：</strong><a href="https://medium.com/chouhsiang/cloudflare-30-days/home"><strong>30 天入門 Cloudflare</strong></a></p>
+<p><strong>▶ 下一篇：</strong><a href="https://medium.com/chouhsiang/30%E5%A4%A9%E6%90%9E%E6%87%82cloudflare-21-web-analytics-1a5a2631f2b"><strong>[Day22] Web Analytics — 30 天入門 Cloudflare</strong></a></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="day-20.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="day-22.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="day-20.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="day-22.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
