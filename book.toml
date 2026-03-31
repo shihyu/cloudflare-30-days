@@ -1,0 +1,10 @@
+[book]
+authors = ["Codex"]
+language = "zh-TW"
+multilingual = false
+src = "src"
+title = "30 天入門 Cloudflare"
+
+[build]
+build-dir = "book"
+
